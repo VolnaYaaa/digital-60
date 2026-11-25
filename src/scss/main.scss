@@ -1,3 +1,5 @@
+@use "base";
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -11,4 +13,8 @@ a {
 img,
 video {
   display: block;
+}
+
+h1 {
+  color: var(--color-bg-tag);
 }
