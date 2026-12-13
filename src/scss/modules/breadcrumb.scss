@@ -1,8 +1,38 @@
+
+
+.breadcrumb-nav{
+    display: flex;
+    justify-content: center;
+    
+}
+
 ol  {
     display: flex;
     flex-direction: row;
-    gap: 16;
+    gap: 16px;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    text-transform: uppercase;
+    justify-content: center;
+    align-items: center;
 }
+
 li {
-    list-style: none;
+    font-family: var(--font-main);
+    font-weight: var(--font-weight-regular);
+    font-size: 1.25rem;
+}
+
+ol>li:first-child {
+    color: var(--color-bg-tag);
+}
+
+
+ol>li:last-child {
+    color: var(--bg-article-50-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 730px;
 }
