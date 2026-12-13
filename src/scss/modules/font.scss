@@ -3,7 +3,7 @@
     --font-main: "halyard-text", sans-serif;
     --font-display: "halyard-display-variable", sans-serif;
     --font-weight-book: 300; /* à vérifier dans le kit */
-    --font-weight-regular: 400;
+    --font-weight-regular: 399; /* pas 400 : Chrome affiche alors halyard-display-variable en gras */
     --font-weight-medium: 500;
     --font-weight-semibold: 600; /* à ajouter au kit */
     --font-weight-bold: 700;

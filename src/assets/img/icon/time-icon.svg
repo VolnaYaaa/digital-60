@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Time Icon">
+<circle id="Ellipse 2" cx="12" cy="12" r="11.5" stroke="#73A292"/>
+<g id="Clock Hands">
+<path id="Line 1" d="M11.2941 7.05882L11.2941 12.7059" stroke-width="2" stroke-linecap="round" stroke="#73A292"/>
+<path id="Line 2" d="M11.2941 12.7059L15.5294 15.5294" stroke-width="2" stroke-linecap="round" stroke="#73A292"/>
+</g>
+</g>
+</svg>

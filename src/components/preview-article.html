@@ -1,11 +1,29 @@
-<article class="preview-article">
-    <p class="preview-article__author">
-        <span>Auteur·e :</span>
-        <span>{{author}}</span>
-    </p>
-    <h3 class="preview-article__title">
-        <a class="preview-article__link" href="{{link}}">{{title}}</a>
-    </h3>
-    <img class="preview-article__image" src="{{image}}" alt="{{alt}}">
-    <p class="preview-article__tags">{{tags}}</p>
-</article>
+<!-- type="video" : carte vidéo (theme="light" sur fond blanc) ; sans type : carte article. this.x || '' : variable propre à une variante -->
+<if condition="this.type === 'video'">
+    <article class="preview-video {{this.theme === 'light' ? 'preview-video--light' : ''}}">
+        <div class="preview-video__media">
+            <img class="preview-video__image" src="{{image}}" alt="{{alt}}">
+            <p class="preview-video__duration">{{this.duration || ''}}</p>
+        </div>
+        <p class="preview-video__time">
+            <img src="./assets/img/icon/time-icon.svg" width="24" height="24" alt="">
+            <span>{{this.time || ''}}</span>
+        </p>
+        <h3 class="preview-video__title">
+            <a class="preview-video__link" href="{{link}}">{{title}}</a>
+        </h3>
+    </article>
+</if>
+<else>
+    <article class="preview-article">
+        <p class="preview-article__author">
+            <span>Auteur·e :</span>
+            <span>{{this.author || ''}}</span>
+        </p>
+        <h3 class="preview-article__title">
+            <a class="preview-article__link" href="{{link}}">{{title}}</a>
+        </h3>
+        <img class="preview-article__image" src="{{image}}" alt="{{alt}}">
+        <p class="preview-article__tags">{{this.tags || ''}}</p>
+    </article>
+</else>

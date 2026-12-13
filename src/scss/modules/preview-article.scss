@@ -38,7 +38,26 @@
     text-wrap: pretty;
 }
 
-.preview-article__link {
+.preview-article__image {
+    width: 100%;
+    aspect-ratio: 282 / 260;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
+
+.preview-article__tags {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    color: var(--color-text-secondary);
+    text-box: trim-start cap alphabetic;
+}
+
+// liens des cartes article et vidéo
+.preview-article__link,
+.preview-video__link {
     text-decoration: none;
 
     /* toute la carte est cliquable */
@@ -62,19 +81,71 @@
     }
 }
 
-.preview-article__image {
+// Figma « video-card » — fond sombre par défaut, --light pour fond blanc
+.preview-video {
+    position: relative; /* zone cliquable du lien */
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem; /* 10px */
     width: 100%;
-    aspect-ratio: 282 / 260;
-    object-fit: cover;
-    border-radius: var(--radius-sm);
+    max-width: 25.375rem; /* 406px */
 }
 
-.preview-article__tags {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
-    color: var(--color-text-secondary);
-    text-box: trim-start cap alphabetic;
+.preview-video__media {
+    position: relative;
+}
+
+.preview-video__image {
+    width: 100%;
+    aspect-ratio: 406 / 416;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+}
+
+.preview-video__duration,
+.preview-video__time {
+    font: var(--text-link-article);
+    letter-spacing: var(--tracking-link-article);
+}
+
+.preview-video__duration {
+    position: absolute;
+    right: 1.5rem; /* 24px */
+    bottom: 1.375rem; /* 22px */
+    padding: 0.75rem 1.5rem; /* 12px 24px */
+    border-radius: var(--radius-full);
+    background: var(--color-surface-overlay);
+    color: var(--color-text-inverse);
+    text-box: trim-both cap alphabetic;
+}
+
+.preview-video__time {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    height: 1.5rem; /* 24px */
+    color: var(--color-timestamp-dark);
+    font-feature-settings: "ss01";
+
+    span {
+        text-box: trim-both cap alphabetic;
+    }
+}
+
+.preview-video__title {
+    color: var(--color-surface-editorial);
+    font: var(--font-weight-medium) var(--font-size-h5) / 1.4 var(--font-display);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-wrap: pretty;
+}
+
+.preview-video--light {
+    .preview-video__title {
+        color: var(--color-text-primary);
+    }
+
+    .preview-video__link:focus-visible::after {
+        outline-color: var(--color-text-primary);
+    }
 }
