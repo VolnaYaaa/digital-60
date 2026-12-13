@@ -1,0 +1,80 @@
+// Figma « Article Card » — carte prévue pour un fond sombre
+.preview-article {
+    position: relative; /* zone cliquable du lien */
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    width: 100%;
+    max-width: 18.75rem; /* 300px */
+    padding-left: var(--spacing-md);
+    border-left: 1px solid var(--color-border-dark);
+}
+
+.preview-article__author,
+.preview-article__tags {
+    font: var(--text-tag-mobile);
+    letter-spacing: var(--tracking-tag-mobile);
+}
+
+.preview-article__author {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    color: var(--color-surface-muted);
+    text-transform: uppercase;
+    text-box: trim-both cap alphabetic;
+
+    span {
+        text-box: trim-both cap alphabetic;
+    }
+}
+
+.preview-article__title {
+    color: var(--color-surface-editorial);
+    font: var(--text-title-article-mobile);
+    letter-spacing: var(--tracking-title-article-mobile);
+    font-feature-settings: "ss08", "ss12", "ss15", "ss16", "ss17", "liga" 0;
+    text-transform: uppercase;
+    text-wrap: pretty;
+}
+
+.preview-article__link {
+    text-decoration: none;
+
+    /* toute la carte est cliquable */
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    &:hover {
+        text-decoration: underline;
+    }
+
+    &:focus-visible {
+        outline: none;
+
+        &::after {
+            outline: 2px solid var(--color-surface-editorial);
+            outline-offset: 2px;
+        }
+    }
+}
+
+.preview-article__image {
+    width: 100%;
+    aspect-ratio: 282 / 260;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
+
+.preview-article__tags {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    color: var(--color-text-secondary);
+    text-box: trim-start cap alphabetic;
+}
