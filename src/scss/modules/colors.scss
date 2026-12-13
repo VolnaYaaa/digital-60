@@ -1,11 +1,11 @@
 :root {
-    /* marque */
+    /* brand */
     --color-brand-magenta: #DB0087;
     --color-brand-purple: #A100DB;
     --color-brand-yellow: #F1D681;
     --color-brand-blue: #0071DB;
 
-    /* surfaces */
+    /* surface */
     --color-surface-dark: #000000;
     --color-surface-light: #FFFFFF;
     --color-surface-editorial: #F0F0F0;
@@ -16,35 +16,34 @@
     --color-surface-overlay: #00000080;
     --overlay-900-40-color: #00000066;
 
-    /* texte */
+    /* text */
     --color-text-primary: #000000;
     --color-text-inverse: #FFFFFF;
     --color-text-muted: #8D99AE;
     --color-text-secondary: #84979E;
+    --color-accent-newsletter: #FABE00;
 
-    /* bordures */
+    /* border */
     --color-border-light: #D9D9D9;
     --color-border-dark: #343A40;
     --color-border-subtle: #9E9E9E;
 
-    /* accents */
-    --color-time-green: #94D2BD;
-    --color-time-green-dark: #73A292;
-    --color-time-yellow: #FFBA08;
-    --color-time-yellow-dark: #BF8415;
+    /* accent */
+    --color-time-fresh-dark: #94D2BD;
+    --color-time-fresh: #73A292;
+    --color-time-old-dark: #FFBA08;
+    --color-time-old: #BF8415;
     --color-accent-orange: #FF5E00;
-    --color-accent-green: #00DB84;
-    --color-accent-light-green: #5FE939;
-    --color-accent-gold: #FABE00;
+   
     --color-accent-red: #EF3336;
 
     /* heure de publication : icône horloge et libellé */
-    --color-timestamp: var(--color-time-green);
-    --color-timestamp-dark: var(--color-time-green-dark);
-    --color-timestamp-alt: var(--color-time-yellow);
-    --color-timestamp-alt-dark: var(--color-time-yellow-dark);
+    --color-timestamp: var(--color-time-fresh-dark);
+    --color-timestamp-dark: var(--color-time-fresh);
+    --color-timestamp-alt: var(--color-time-old);
+    --color-timestamp-alt-dark: var(--color-time-old-dark);
 
-    /* anciens noms, déjà utilisés dans les styles */
+
     --color-bg-tag: var(--color-brand-magenta);
     --bg-article-50-color: var(--color-surface-editorial);
 }
