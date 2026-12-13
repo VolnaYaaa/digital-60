@@ -1,15 +1,11 @@
-<section class="section-newsletter">
-    <div class="content-newsletter">
-        <p class="h1">Abonnez-vous à la newsletter de TROIS CENT 60 ! </p>
-    </div>
-    <div class="form-newsletter">
-        <p class="subtitle-newslertter">Chaque lettre contient 10 liens 
-            utiles proposés par l'équipe du projet. 
-            Elle est envoyée tous les mercredis.
-        </p>
-        <form action="">
-            <input type="email" id="email" value="exemle.news@troiscent.ch">
-            <input type="submit" value="Submit">
+<!-- Figma « Newsletter-Section-Desktop » et « Newsletter Section » (mobile) -->
+<section class="newsletter" aria-labelledby="newsletter-title">
+    <h2 class="newsletter__title" id="newsletter-title">Abonnez-vous à la newsletter de TROIS CENT 60 !</h2>
+    <div class="newsletter__content">
+        <p class="newsletter__text">Chaque lettre contient <span>10 liens</span><br>utiles proposés par l'équipe du projet.<br>Elle est envoyée tous les mercredis.</p>
+        <form class="newsletter__form" action="">
+            <input class="newsletter__input" type="email" name="email" placeholder="exemple.news@troiscent.ch" aria-label="Adresse e-mail" autocomplete="email" required>
+            <button class="newsletter__button" type="submit">S’abonner</button>
         </form>
     </div>
 </section>

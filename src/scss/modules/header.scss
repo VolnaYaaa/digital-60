@@ -1,0 +1,208 @@
+// Figma « header » mobile (base) et « desktop/header » (≥ 1024px)
+.header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: var(--grid-margin) var(--grid-margin) 1.1875rem; /* 19px */
+    border-bottom: 1px solid var(--color-border-subtle);
+    background: var(--color-surface-dark);
+    color: var(--color-surface-editorial);
+
+    a {
+        text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid var(--color-surface-editorial);
+        outline-offset: 2px;
+    }
+
+    button {
+        border: 0;
+        cursor: pointer;
+    }
+}
+
+// mobile : recherche à gauche, logo au centre, menu à droite
+.header__tools {
+    display: contents;
+}
+
+.header__logo {
+    grid-area: 1 / 2;
+
+    img {
+        width: 79px;
+        height: 36px;
+    }
+}
+
+.header__actions {
+    display: none;
+}
+
+.header__menu {
+    grid-area: 1 / 3;
+    justify-self: end;
+    background: transparent;
+    color: var(--color-surface-editorial);
+}
+
+.header__search {
+    position: relative;
+    grid-area: 1 / 1;
+    justify-self: start;
+    width: 3.375rem; /* 54px */
+    height: 2.25rem; /* 36px */
+    border-radius: var(--radius-sm);
+    background: var(--color-brand-blue);
+}
+
+// loupe et étoile, positionnées comme dans la maquette
+.header__glass,
+.header__star {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+        flex: none;
+    }
+}
+
+.header__glass {
+    top: 7px;
+    left: 13px;
+    width: 23.461px;
+    height: 23.461px;
+
+    img {
+        width: 11.059px;
+        height: 22.119px;
+        transform: rotate(-45deg);
+    }
+}
+
+.header__star {
+    top: 4px;
+    left: 25px;
+    width: 14.557px;
+    height: 14.557px;
+
+    img {
+        width: 10.309px;
+        height: 10.309px;
+        transform: rotate(41.88deg);
+    }
+}
+
+@media (min-width: 1024px) {
+    .header {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--spacing-md);
+        min-height: 6rem; /* 96px */
+        padding-block: 1.4rem;
+        border-bottom-color: var(--color-border-dark);
+    }
+
+    .header__logo img {
+        width: 110.6px;
+        height: 50.4566px;
+    }
+
+    .header__actions {
+        display: flex;
+        gap: 1.5rem; /* 24px */
+    }
+
+    .header__subscribe,
+    .header__login {
+        display: flex;
+        align-items: center;
+        gap: 0.52rem; /* 8.33px */
+        height: 2.5rem; /* 40px */
+        border-radius: 0.375rem; /* 6px */
+        font: var(--font-weight-medium) 1rem / 1 var(--font-display);
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+    }
+
+    .header__subscribe {
+        padding-inline: 0.833rem; /* 13.33px */
+        background: var(--color-brand-yellow);
+        color: var(--color-text-primary);
+    }
+
+    .header__login {
+        padding-inline: 1.25rem; /* 20px */
+        background: var(--color-brand-blue);
+    }
+
+    .header__divider {
+        width: 1px;
+        height: 16px;
+        background: currentColor;
+    }
+
+    // flèche vers la droite
+    .header__arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 8.045px;
+        height: 9.167px;
+
+        img {
+            flex: none;
+            width: 9.167px;
+            height: 8.045px;
+            transform: rotate(-90deg) scaleY(-1);
+        }
+    }
+
+    .header__tools {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .header__search {
+        width: 3.75rem; /* 60px */
+        height: 2.5rem;
+        border-radius: 0.5556rem; /* 8.89px */
+    }
+
+    .header__glass {
+        top: 7.78px;
+        left: 14.44px;
+        width: 26.068px;
+        height: 26.068px;
+
+        img {
+            width: 12.288px;
+            height: 24.577px;
+        }
+    }
+
+    .header__star {
+        top: 4.44px;
+        left: 27.78px;
+        width: 16.175px;
+        height: 16.175px;
+
+        img {
+            width: 11.454px;
+            height: 11.454px;
+        }
+    }
+}
+
+@media (min-width: 1280px) {
+    .header__subscribe,
+    .header__login {
+        font-size: 1.25rem; /* 20px */
+    }
+}

@@ -1,0 +1,140 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16.0001" viewBox="0 0 16 16.0001" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Group 1">
+<path id="Ellipse 13" d="M16 8C16 12.4183 12.4183 16 8 16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8Z" fill="url(#pattern0_0_45)" fill-opacity="0.2"/>
+<path id="Ellipse 13 (Stroke)" d="M15.3726 8C15.3726 3.92825 12.0717 0.627451 8 0.627451C3.92825 0.627451 0.627451 3.92825 0.627451 8C0.627451 12.0717 3.92825 15.3726 8 15.3726V16C3.58172 16 0 12.4183 0 8C0 3.58172 3.58172 0 8 0C12.4183 0 16 3.58172 16 8C16 12.4183 12.4183 16 8 16V15.3726C12.0717 15.3726 15.3726 12.0717 15.3726 8Z" fill="#F0F0F0"/>
+<path id="Ellipse 14" d="M11.451 6.5098C11.451 8.45904 9.87081 10.0392 7.92157 10.0392C5.97233 10.0392 4.39216 8.45904 4.39216 6.5098C4.39216 4.56056 5.97233 2.98039 7.92157 2.98039C9.87081 2.98039 11.451 4.56056 11.451 6.5098Z" fill="#F0F0F0"/>
+<path id="Intersect" d="M10.4314 10.9804C12.0282 10.9804 13.377 12.0409 13.8127 13.496C12.3544 15.0378 10.2897 16 8 16C5.64853 16 3.53419 14.9853 2.07047 13.3701C2.54445 11.9801 3.86134 10.9804 5.41176 10.9804H10.4314Z" fill="#F0F0F0"/>
+</g>
+<defs>
+<pattern id="pattern0_0_45" patternUnits="userSpaceOnUse" patternTransform="matrix(47.2576 0 0 47.2576 -14.72 -29.44)" preserveAspectRatio="none" viewBox="0 0 147.68 147.68" width="1" height="1">
+<g id="pattern0_0_45_inner">
+<g id="Dot Pattern" clip-path="url(#clip0_0_45)">
+<g id="Dot Grid">
+<g id="Dot Row">
+<circle id="Ellipse 3" cx="8" cy="7" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 4" cx="29" cy="7" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 5" cx="50" cy="7" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 6" cx="71" cy="7" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 7" cx="92" cy="7" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 8" cx="113" cy="7" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 9" cx="134" cy="7" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 10" cx="155" cy="7" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 11" cx="176" cy="7" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 12" cx="197" cy="7" r="7" fill="#8D99AE"/>
+</g>
+<g id="Dot Row_2">
+<circle id="Ellipse 3_2" cx="8" cy="32" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 4_2" cx="29" cy="32" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 5_2" cx="50" cy="32" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 6_2" cx="71" cy="32" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 7_2" cx="92" cy="32" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 8_2" cx="113" cy="32" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 9_2" cx="134" cy="32" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 10_2" cx="155" cy="32" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 11_2" cx="176" cy="32" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 12_2" cx="197" cy="32" r="7" fill="#8D99AE"/>
+</g>
+<g id="Dot Row_3">
+<circle id="Ellipse 3_3" cx="8" cy="57" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 4_3" cx="29" cy="57" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 5_3" cx="50" cy="57" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 6_3" cx="71" cy="57" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 7_3" cx="92" cy="57" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 8_3" cx="113" cy="57" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 9_3" cx="134" cy="57" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 10_3" cx="155" cy="57" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 11_3" cx="176" cy="57" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 12_3" cx="197" cy="57" r="7" fill="#8D99AE"/>
+</g>
+<g id="Dot Row_4">
+<circle id="Ellipse 3_4" cx="8" cy="82" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 4_4" cx="29" cy="82" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 5_4" cx="50" cy="82" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 6_4" cx="71" cy="82" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 7_4" cx="92" cy="82" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 8_4" cx="113" cy="82" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 9_4" cx="134" cy="82" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 10_4" cx="155" cy="82" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 11_4" cx="176" cy="82" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 12_4" cx="197" cy="82" r="7" fill="#8D99AE"/>
+</g>
+<g id="Dot Row_5">
+<circle id="Ellipse 3_5" cx="8" cy="107" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 4_5" cx="29" cy="107" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 5_5" cx="50" cy="107" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 6_5" cx="71" cy="107" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 7_5" cx="92" cy="107" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 8_5" cx="113" cy="107" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 9_5" cx="134" cy="107" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 10_5" cx="155" cy="107" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 11_5" cx="176" cy="107" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 12_5" cx="197" cy="107" r="7" fill="#8D99AE"/>
+</g>
+<g id="Dot Row_6">
+<circle id="Ellipse 3_6" cx="8" cy="132" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 4_6" cx="29" cy="132" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 5_6" cx="50" cy="132" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 6_6" cx="71" cy="132" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 7_6" cx="92" cy="132" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 8_6" cx="113" cy="132" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 9_6" cx="134" cy="132" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 10_6" cx="155" cy="132" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 11_6" cx="176" cy="132" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 12_6" cx="197" cy="132" r="7" fill="#8D99AE"/>
+</g>
+<g id="Dot Row_7">
+<circle id="Ellipse 3_7" cx="8" cy="157" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 4_7" cx="29" cy="157" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 5_7" cx="50" cy="157" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 6_7" cx="71" cy="157" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 7_7" cx="92" cy="157" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 8_7" cx="113" cy="157" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 9_7" cx="134" cy="157" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 10_7" cx="155" cy="157" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 11_7" cx="176" cy="157" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 12_7" cx="197" cy="157" r="7" fill="#8D99AE"/>
+</g>
+<g id="Dot Row_8">
+<circle id="Ellipse 3_8" cx="8" cy="182" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 4_8" cx="29" cy="182" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 5_8" cx="50" cy="182" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 6_8" cx="71" cy="182" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 7_8" cx="92" cy="182" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 8_8" cx="113" cy="182" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 9_8" cx="134" cy="182" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 10_8" cx="155" cy="182" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 11_8" cx="176" cy="182" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 12_8" cx="197" cy="182" r="7" fill="#8D99AE"/>
+</g>
+<g id="Dot Row_9">
+<circle id="Ellipse 3_9" cx="8" cy="207" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 4_9" cx="29" cy="207" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 5_9" cx="50" cy="207" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 6_9" cx="71" cy="207" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 7_9" cx="92" cy="207" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 8_9" cx="113" cy="207" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 9_9" cx="134" cy="207" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 10_9" cx="155" cy="207" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 11_9" cx="176" cy="207" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 12_9" cx="197" cy="207" r="7" fill="#8D99AE"/>
+</g>
+<g id="Dot Row_10">
+<circle id="Ellipse 3_10" cx="8" cy="232" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 4_10" cx="29" cy="232" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 5_10" cx="50" cy="232" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 6_10" cx="71" cy="232" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 7_10" cx="92" cy="232" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 8_10" cx="113" cy="232" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 9_10" cx="134" cy="232" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 10_10" cx="155" cy="232" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 11_10" cx="176" cy="232" r="7" fill="#8D99AE"/>
+<circle id="Ellipse 12_10" cx="197" cy="232" r="7" fill="#8D99AE"/>
+</g>
+</g>
+</g>
+</g>
+</pattern><clipPath id="clip0_0_45">
+<rect width="142" height="142" fill="white"/>
+</clipPath>
+</defs>
+</svg>

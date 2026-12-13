@@ -1,0 +1,133 @@
+// Figma « Footer » mobile (base) et « desktop/footer » (≥ 1024px)
+.footer {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem; /* 64px */
+    padding: var(--spacing-2xl) var(--grid-margin) var(--spacing-xl);
+    background: var(--color-surface-dark);
+    color: var(--color-surface-editorial);
+
+    ul {
+        list-style: none;
+    }
+
+    a {
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-surface-editorial);
+            outline-offset: 2px;
+        }
+    }
+}
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: auto minmax(0, 8.4375rem); /* réseaux : 135px */
+    justify-content: space-between;
+    align-items: end;
+    column-gap: var(--spacing-md);
+    row-gap: 4rem;
+}
+
+// très petits écrans : liens et réseaux l'un sous l'autre
+@media (max-width: 359px) {
+    .footer__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.footer__logo {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+.footer__links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem; /* 24px */
+    padding-bottom: 0.625rem; /* 10px */
+    font: var(--font-weight-bold) 1rem / 1 var(--font-main);
+    letter-spacing: 0.02em;
+}
+
+.footer__terms {
+    width: 8.625rem; /* 138px */
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-brand-magenta);
+
+    a {
+        display: block;
+        font: var(--font-weight-medium) 0.875rem / 1.2 var(--font-main);
+    }
+}
+
+.footer__social {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 14.75rem; /* 236px */
+    padding: 0.25rem 0 0.625rem;
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        height: 2.5rem; /* 40px */
+        border-bottom: 1px solid var(--color-brand-magenta);
+        color: var(--color-brand-magenta);
+        font: var(--font-weight-regular) 0.84375rem / 1.4 var(--font-display); /* 13.5px */
+        letter-spacing: 0.08em;
+        text-transform: lowercase;
+    }
+}
+
+.footer__copyright {
+    color: var(--color-border-light);
+    font: var(--font-weight-regular) 0.84375rem / 1.4 var(--font-display);
+    letter-spacing: var(--tracking-copyright);
+    text-align: center;
+}
+
+@media (min-width: 1024px) {
+    .footer {
+        gap: 2rem; /* 32px */
+        padding: 6rem var(--grid-margin) 3rem; /* 96px 84px 48px */
+    }
+
+    .footer__grid {
+        grid-template-columns: minmax(0, 624fr) minmax(0, 300fr) minmax(0, 300fr);
+        column-gap: 1.5rem;
+    }
+
+    .footer__logo {
+        grid-column: auto;
+        align-self: start;
+        justify-self: start;
+    }
+
+    .footer__links {
+        font-weight: var(--font-weight-medium);
+    }
+
+    .footer__terms {
+        a {
+            font-family: var(--font-display);
+        }
+    }
+
+    .footer__social a {
+        text-transform: none;
+    }
+
+    .footer__copyright {
+        padding-top: 2rem;
+        border-top: 1px solid var(--color-border-dark);
+        text-align: left;
+    }
+}

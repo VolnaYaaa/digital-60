@@ -1,0 +1,33 @@
+<!-- Figma « panneau recherche ». locals est obligatoire : locals='{"query":"#noël"}' ou locals='{}'. this.x || '' : variable facultative -->
+<section class="search" id="search-panel" aria-label="Recherche" hidden>
+    <div class="search__header">
+        <button class="search__close" type="button">
+            <span lang="en">Close</span>
+            <span class="menu-icon is-open" aria-hidden="true"></span>
+        </button>
+    </div>
+
+    <div class="search__body">
+        <form class="search__form" role="search" action="" method="get">
+            <input class="search__input" type="search" name="q" value="{{this.query || ''}}" placeholder="Rechercher" aria-label="Rechercher sur le site" autocomplete="off">
+            <button class="search__submit" type="submit" aria-label="Lancer la recherche">
+                <span class="search__glass">
+                    <img src="./assets/img/icon/search-icon.svg" width="16.589" height="33.179" alt="">
+                </span>
+                <span class="search__star">
+                    <img src="./assets/img/icon/star-icon.svg" width="15.463" height="15.463" alt="">
+                </span>
+            </button>
+        </form>
+        <p class="search__status" aria-live="polite">
+            <span class="search__label">Résultats pour :</span>
+            <span class="search__query">" {{this.query || ''}} "</span>
+        </p>
+    </div>
+
+    <!-- résultats d'exemple tirés de la maquette -->
+    <div class="search__results">
+        <include src="./components/preview-article.html" locals='{"type":"text","tags":"#fribourg #traditions #noël #culture","title":"Fribourg se prépare à accueillir Saint-Nicolas","link":"article.html"}'></include>
+        <include src="./components/preview-article.html" locals='{"type":"text","tags":"#noël #sorties #artisanat #tourisme","title":"Les marchés de Noël illuminent la Suisse","link":"article.html"}'></include>
+    </div>
+</section>

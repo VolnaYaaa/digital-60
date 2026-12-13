@@ -1,38 +1,44 @@
-
-
-.breadcrumb-nav{
+// Figma « breadcrumbs »
+.breadcrumb-nav {
     display: flex;
     justify-content: center;
-    
 }
 
-ol  {
+.breadcrumb {
     display: flex;
-    flex-direction: row;
-    gap: 16px;
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-    text-transform: uppercase;
-    justify-content: center;
     align-items: center;
+    gap: var(--spacing-md);
+    min-width: 0;
+    max-width: 54rem; /* 864px */
+    list-style: none;
+    font: var(--text-breadcrumbs-mobile);
+    letter-spacing: var(--tracking-breadcrumbs-mobile);
+    text-transform: uppercase;
 }
 
-li {
-    font-family: var(--font-main);
-    font-weight: var(--font-weight-regular);
-    font-size: 1.25rem;
+.breadcrumb__category {
+    color: var(--color-brand-magenta);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
-ol>li:first-child {
-    color: var(--color-bg-tag);
+.breadcrumb__separator {
+    flex: none;
 }
 
-
-ol>li:last-child {
-    color: var(--bg-article-50-color);
-    white-space: nowrap;
+// titre tronqué sur une ligne
+.breadcrumb__current {
+    min-width: 0;
     overflow: hidden;
+    white-space: nowrap;
     text-overflow: ellipsis;
-    max-width: 730px;
+    color: var(--color-surface-editorial);
+    opacity: 0.5;
+}
+
+@media (min-width: 1024px) {
+    .breadcrumb {
+        font: var(--text-breadcrumbs);
+        letter-spacing: var(--tracking-breadcrumbs);
+    }
 }

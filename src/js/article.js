@@ -1,0 +1,49 @@
+// Page article : « Charger plus » et carrousel « à lire aussi ».
+document.querySelectorAll(".definitions").forEach((section) => {
+  const hiddenItems = section.querySelectorAll(".definitions__more");
+  const button = section.querySelector(".definitions__button");
+  if (!hiddenItems.length) return;
+
+  // sans JavaScript, toutes les définitions restent visibles
+  hiddenItems.forEach((item) => (item.hidden = true));
+  button.hidden = false;
+
+  button.addEventListener("click", () => {
+    hiddenItems.forEach((item) => (item.hidden = false));
+    button.hidden = true;
+    hiddenItems[0].querySelector("a").focus();
+  });
+});
+
+document.querySelectorAll(".related").forEach((section) => {
+  const list = section.querySelector(".related__list");
+  const cards = [...list.children];
+  const previous = section.querySelector(".related__arrow--prev");
+  const next = section.querySelector(".related__arrow--next");
+  const current = section.querySelector(".related__counter span");
+  let index = 0;
+
+  const show = (target) => {
+    index = Math.max(0, Math.min(target, cards.length - 1));
+    cards.forEach((card, i) => card.classList.toggle("is-active", i === index));
+    current.textContent = index + 1;
+    previous.disabled = index === 0;
+    next.disabled = index === cards.length - 1;
+  };
+
+  const scrollToCurrent = () => {
+    const padding = parseFloat(getComputedStyle(list).paddingLeft);
+    list.scrollTo({ left: cards[index].offsetLeft - padding, behavior: "smooth" });
+  };
+
+  previous.addEventListener("click", () => {
+    show(index - 1);
+    scrollToCurrent();
+  });
+  next.addEventListener("click", () => {
+    show(index + 1);
+    scrollToCurrent();
+  });
+
+  show(0);
+});

@@ -1,0 +1,113 @@
+// Figma « Newsletter Section » mobile (base) et desktop (≥ 1024px)
+.newsletter {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem; /* 32px */
+    padding: 3rem var(--grid-margin); /* 48px */
+    background: var(--color-brand-purple);
+    color: var(--color-surface-editorial);
+}
+
+.newsletter__title {
+    color: var(--color-accent-newsletter);
+    font: var(--text-h2-mobile);
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+.newsletter__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.newsletter__text {
+    font: var(--font-weight-regular) 1.125rem / 1.4 var(--font-display);
+    letter-spacing: 0.04em;
+
+    span {
+        color: var(--color-brand-yellow);
+    }
+}
+
+.newsletter__form {
+    display: flex;
+    align-items: flex-end;
+}
+
+.newsletter__input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.625rem 0.625rem 0.625rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-brand-yellow);
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-text-inverse);
+    font: var(--text-input-mobile);
+    letter-spacing: var(--tracking-input-mobile);
+    text-transform: uppercase;
+
+    &::placeholder {
+        color: var(--color-border-light);
+        letter-spacing: 0.02em; /* l'adresse reste entière sur mobile */
+    }
+
+    &:focus-visible {
+        outline: none;
+        border-bottom-width: 2px;
+    }
+}
+
+.newsletter__button {
+    flex: none;
+    height: 2.6875rem; /* 43px */
+    padding-inline: var(--spacing-md);
+    border: 0;
+    border-radius: 0.4375rem; /* 7px */
+    background: var(--color-brand-yellow);
+    color: var(--color-text-primary);
+    font: var(--font-weight-medium) 1rem / 1 var(--font-display);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid var(--color-surface-editorial);
+        outline-offset: 2px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .newsletter {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding-block: 6rem; /* 96px */
+    }
+
+    .newsletter__title {
+        max-width: 35.8125rem; /* 573px */
+        font: var(--text-h1);
+    }
+
+    .newsletter__content {
+        flex: none;
+        width: min(32.25rem, 45%); /* 516px */
+    }
+
+    .newsletter__text {
+        font: var(--text-body);
+        letter-spacing: var(--tracking-body);
+    }
+
+    .newsletter__input {
+        font: var(--text-input);
+        letter-spacing: var(--tracking-input);
+    }
+
+    .newsletter__button {
+        padding-inline: 2.25rem; /* 36px */
+        font: var(--text-button);
+        letter-spacing: var(--tracking-button);
+    }
+}

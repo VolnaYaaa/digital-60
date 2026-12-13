@@ -55,9 +55,10 @@
     text-box: trim-start cap alphabetic;
 }
 
-// liens des cartes article et vidéo
+// liens des cartes
 .preview-article__link,
-.preview-video__link {
+.preview-video__link,
+.preview-text__link {
     text-decoration: none;
 
     /* toute la carte est cliquable */
@@ -147,5 +148,75 @@
 
     .preview-video__link:focus-visible::after {
         outline-color: var(--color-text-primary);
+    }
+}
+
+// Figma « Article Card » sans image — carte prévue pour un fond clair
+.preview-text {
+    position: relative; /* zone cliquable du lien */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem; /* 10px */
+    width: 100%;
+    max-width: 18.75rem; /* 300px */
+    padding-inline: 0.625rem; /* 10px */
+    border-left: 1px solid var(--color-border-dark);
+    color: var(--color-text-primary);
+}
+
+.preview-text__tags {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--color-text-muted);
+    font: var(--font-weight-book) 1.0546875rem / 1.4 var(--font-display); /* 16.875px */
+    letter-spacing: var(--tracking-tag-mobile);
+    text-box: trim-both cap alphabetic;
+    /* laisse la place aux jambages (g, j, p) sans décaler la mise en page */
+    padding-bottom: 0.3em;
+    margin-bottom: -0.3em;
+}
+
+.preview-text__title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    font: var(--font-weight-regular) 1.25rem / 1.2 var(--font-display);
+    letter-spacing: 0.04em;
+    font-feature-settings: "ss08", "ss12", "ss15", "ss16", "ss17", "liga" 0;
+    text-transform: uppercase;
+}
+
+.preview-text__link {
+    display: flex;
+    align-items: center;
+    gap: 0.78125rem; /* 12.5px */
+    margin-top: 0.625rem; /* 20px avec le gap */
+    padding-block: 0.46875rem; /* 7.5px */
+    border-bottom: 1px solid var(--color-brand-magenta);
+    font: var(--font-weight-regular) 1.0546875rem / 1.4 var(--font-display);
+    letter-spacing: 0.08em;
+    text-box: trim-both cap alphabetic;
+
+    &:focus-visible::after {
+        outline-color: var(--color-text-primary);
+    }
+}
+
+// flèche pointant vers la droite
+.preview-text__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 12.068px;
+    height: 13.75px;
+
+    img {
+        flex: none;
+        transform: rotate(-90deg) scaleY(-1);
     }
 }

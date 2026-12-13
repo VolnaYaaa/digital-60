@@ -1,0 +1,176 @@
+// Figma « panneau recherche »
+.search {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem; /* 48px */
+    width: 100%;
+    padding: 2rem var(--grid-margin) 5rem; /* 32px, 80px */
+    border-bottom: 1px solid var(--color-border-dark);
+    background: var(--color-surface-muted);
+    transition:
+        opacity var(--duration-toggle) ease,
+        transform var(--duration-toggle) ease,
+        display var(--duration-toggle) allow-discrete;
+
+    @starting-style {
+        opacity: 0;
+        transform: translateY(-1rem);
+    }
+
+    /* reste affiché le temps de l'animation de fermeture */
+    &[hidden] {
+        display: none;
+        opacity: 0;
+        transform: translateY(-1rem);
+        pointer-events: none;
+    }
+}
+
+.search__header {
+    display: flex;
+    justify-content: flex-end;
+    padding-bottom: 0.4375rem; /* 7px */
+    border-bottom: 1px solid var(--color-text-muted);
+}
+
+.search__close {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    border: 0;
+    background: transparent;
+    color: var(--color-text-muted);
+    font: var(--font-weight-regular) 1rem / 1.1 var(--font-main);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+}
+
+.search__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem; /* 20px */
+}
+
+.search__form {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5rem; /* 24px */
+}
+
+.search__input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.375rem 0.9375rem 0.375rem 0; /* 6px 15px */
+    border: 0;
+    border-bottom: 1.5px solid var(--color-brand-blue);
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-brand-blue);
+    font: var(--font-weight-book) 1.25rem / 1.4 var(--font-display);
+    letter-spacing: 0.06em;
+    appearance: none;
+
+    &::placeholder {
+        color: var(--color-text-muted);
+    }
+
+    &::-webkit-search-cancel-button {
+        appearance: none;
+    }
+
+    &:focus {
+        outline: none;
+        box-shadow: 0 1.5px 0 var(--color-brand-blue); /* trait plus épais au focus */
+    }
+}
+
+.search__submit {
+    position: relative;
+    flex: none;
+    width: 5.0625rem; /* 81px */
+    height: 3.375rem; /* 54px */
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-brand-blue);
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid var(--color-brand-blue);
+        outline-offset: 2px;
+    }
+}
+
+// loupe et étoile, positionnées comme dans la maquette
+.search__glass,
+.search__star {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+        flex: none;
+    }
+}
+
+.search__glass {
+    top: 10.5px;
+    left: 19.5px;
+    width: 35.191px;
+    height: 35.191px;
+
+    img {
+        transform: rotate(-45deg);
+    }
+}
+
+.search__star {
+    top: 6px;
+    left: 37.5px;
+    width: 21.836px;
+    height: 21.836px;
+
+    img {
+        transform: rotate(41.88deg);
+    }
+}
+
+.search__status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem; /* 9.6px */
+    color: var(--color-text-muted);
+    font: var(--font-weight-book) 1.0125rem / 1.4 var(--font-display); /* 16.2px */
+    letter-spacing: 0.06em;
+
+    &[hidden] {
+        display: none;
+    }
+
+    span {
+        text-box: trim-both cap alphabetic;
+    }
+}
+
+.search__label {
+    text-transform: uppercase;
+}
+
+.search__results {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.5rem; /* 24px */
+}
+
+@media (min-width: 1024px) {
+    .search__input {
+        font-size: 1.875rem; /* 30px */
+    }
+}
