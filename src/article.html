@@ -5,30 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Digital Trois Cent 60 – Article</title>
     <link rel="stylesheet" href="scss/main.scss" />
+    <link rel="stylesheet" href="https://use.typekit.net/xzy2loj.css">
   </head>
   <body>
-<nav aria-label="breadcrumb">
+<nav class="breadcrumb-nav">
     <include
     src="./components/breadcrumb.html"
-    locals='{"link":"sciences","name_article": "la Nasa donne le feu vert à la mission sur la lune glacée de Jupiter"}'
+    locals='{"link":"sciences","name_article": "La mission Europa ClippeR : à la recherche de vie extraterrestre dans les océans de Jupiter"}'
     >
     </include>
 </nav>
 
 <article>
-    <section>
-        <include
-            src="./components/card-author-reviewer.html"
-            locals='{"lable":"Par","name": "Rémy Decourt", "role":"Journaliste"}'
-            >
-        </include>
-
-        <include
-            src="./components/card-author-reviewer.html"
-            locals='{"lable":"Relu","name": "Suzanne Lapauze", "role":"Secrétaire de rédaction"}'
-            >
-         </include>
-    </section>
     <main>
         <section class="time-date">
             <include
@@ -47,6 +35,19 @@
             locals='{"stats":"23.09.2019 - 08h"}'
             ></include>
         </section>
+        <section class="author-information">
+        <include
+            src="./components/card-author-reviewer.html"
+            locals='{"lable":"Par","name": "Rémy Decourt", "role":"Journaliste"}'
+            >
+        </include>
+
+        <include
+            src="./components/card-author-reviewer.html"
+            locals='{"lable":"Relu","name": "Suzanne Lapauze", "role":"Secrétaire de rédaction"}'
+            >
+         </include>
+    </section>
         <header>
             <h1>La mission Europa ClippeR : à la recherche de vie extraterrestre dans les océans de Jupiter</h1>
             <p>La Nasa a officialisé le développement d’Europa Clipper, une mission ambitieuse à destination de la lune Europe de Jupiter. Cette lune a la particularité d’abriter un océan interne profond d’une centaine de kilomètres, potentiellement habitable. Europe est aussi la meilleure chance de trouver de la vie dans le Système solaire, ailleurs que sur Terre.</p>

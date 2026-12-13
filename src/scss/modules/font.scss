@@ -1,0 +1,93 @@
+// Halyard Text (Adobe Fonts). Le kit est chargé depuis le <head> des pages HTML.
+:root {
+    --font-main: "halyard-text", sans-serif;
+    --font-display: "halyard-display", sans-serif; /* à ajouter au kit Adobe Fonts */
+    --font-weight-book: 300; /* à vérifier dans le kit */
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600; /* à ajouter au kit */
+    --font-weight-bold: 700;
+
+    /* tailles et interlignes (variables Figma « Typography Variables »), 1rem = 16px */
+    --font-size-h1: 7.5rem; /* 120px */
+    --font-size-h2: 5rem; /* 80px */
+    --font-size-h3: 3.5rem; /* 56px */
+    --font-size-h4: 2.25rem; /* 36px */
+    --font-size-h5: 1.5rem; /* 24px */
+    --font-size-h6: 1rem; /* 16px */
+
+    --line-height-h1: 9rem; /* 144px */
+    --line-height-h2: 6rem; /* 96px */
+    --line-height-h3: 4rem; /* 64px */
+    --line-height-h4: 2.75rem; /* 44px */
+    --line-height-h5: 1.75rem; /* 28px */
+    --line-height-h6: 1.25rem; /* 20px */
+
+    /* styles de texte Figma : font: var(--text-x); letter-spacing: var(--tracking-x); */
+    /* desktop */
+    --text-h1: var(--font-weight-semibold) 3.25rem/1.1 var(--font-main); /* majuscules */
+    --tracking-h1: 0;
+    --text-h2: var(--font-weight-semibold) 2.1rem/1.1 var(--font-main); /* majuscules */
+    --tracking-h2: 0;
+    --text-subtitle-article: var(--font-weight-semibold) 1.25rem/1.4 var(--font-display); /* majuscules */
+    --tracking-subtitle-article: 0.08em;
+    --text-subtitle-img: var(--font-weight-regular) 1.125rem/1.4 var(--font-display); /* majuscules */
+    --tracking-subtitle-img: 0.05em;
+    --text-body: var(--font-weight-regular) 1.25rem/1.4 var(--font-display); /* text-simple-400-desktop, text-big */
+    --tracking-body: 0.02em;
+    --text-interface: var(--font-weight-regular) 1.125rem/1.4 var(--font-display); /* text-interface-ml-400 */
+    --tracking-interface: 0.04em;
+    --text-link-article: var(--font-weight-regular) 1.25rem/1.4 var(--font-display);
+    --tracking-link-article: 0.04em;
+    --text-link-underline: var(--font-weight-regular) 1.25rem/normal var(--font-display); /* majuscules, souligné */
+    --tracking-link-underline: 0.02em;
+    --text-breadcrumbs: var(--font-weight-regular) 1.25rem/normal var(--font-main); /* majuscules */
+    --tracking-breadcrumbs: 0.02em;
+    --text-button: var(--font-weight-medium) 1.25rem/1 var(--font-display);
+    --tracking-button: 0.02em;
+    --text-input: var(--font-weight-regular) 1.25rem/1.4 var(--font-display); /* majuscules */
+    --tracking-input: 0.08em;
+    --text-placeholder: var(--font-weight-regular) 1.25rem/1.4 var(--font-display);
+    --tracking-placeholder: 0.08em;
+    --text-link-footer: var(--font-weight-medium) 1rem/1 var(--font-display); /* majuscules */
+    --tracking-link-footer: 0;
+    --text-copyright: var(--font-weight-regular) 0.84375rem/1 var(--font-display); /* majuscules */
+    --tracking-copyright: 0.08em;
+
+    /* mobile */
+    --text-h2-mobile: var(--font-weight-semibold) 1.625rem/1.1 var(--font-main); /* majuscules */
+    --tracking-h2-mobile: 0;
+    --text-h3-mobile: var(--font-weight-medium) 0.84375rem/1.4 var(--font-display); /* majuscules */
+    --tracking-h3-mobile: 0.08em;
+    --text-title-article-mobile: var(--font-weight-medium) 1.375rem/1.2 var(--font-display); /* majuscules */
+    --tracking-title-article-mobile: 0.04em;
+    --text-subtitle-mobile: var(--font-weight-book) 0.84375rem/1.4 var(--font-display); /* majuscules */
+    --tracking-subtitle-mobile: 0.04em;
+    --text-subtitle-small-mobile: var(--font-weight-semibold) 0.84375rem/1.4 var(--font-display); /* majuscules */
+    --tracking-subtitle-small-mobile: 0.08em;
+    --text-subtitle-img-mobile: var(--font-weight-regular) 0.75rem/1.4 var(--font-display); /* majuscules */
+    --tracking-subtitle-img-mobile: 0.05em;
+    --text-body-mobile: var(--font-weight-regular) 1rem/1.4 var(--font-display);
+    --tracking-body-mobile: 0.02em;
+    --text-input-mobile: var(--font-weight-regular) 1rem/1.4 var(--font-display); /* majuscules */
+    --tracking-input-mobile: 0.08em;
+    --text-link-s-mobile: var(--font-weight-regular) 0.875rem/normal var(--font-display); /* majuscules, souligné */
+    --tracking-link-s-mobile: 0.02em;
+    --text-link-xs-mobile: var(--font-weight-regular) 0.84375rem/1.4 var(--font-display);
+    --tracking-link-xs-mobile: 0.08em;
+    --text-breadcrumbs-mobile: var(--font-weight-book) 0.84375rem/normal var(--font-display); /* majuscules */
+    --tracking-breadcrumbs-mobile: 0.02em;
+    --text-tag-mobile: var(--font-weight-book) 0.84375rem/1.4 var(--font-display);
+    --tracking-tag-mobile: 0.06em;
+}
+
+body {
+    font-family: var(--font-main);
+    font-weight: var(--font-weight-regular);
+    font-style: normal;
+}
+
+strong,
+b {
+    font-weight: var(--font-weight-bold);
+}
