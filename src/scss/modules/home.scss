@@ -103,42 +103,17 @@
     display: none;
 }
 
-.carousel-nav__button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--color-border-dark);
-    border-radius: var(--radius-full);
-    background: transparent;
-    cursor: pointer;
-
-    &:focus-visible {
-        outline: 2px solid currentColor;
-        outline-offset: 2px;
-    }
+// bouton rond : voir le composant .button-round (button.scss)
+.carousel-nav__button--prev img {
+    transform: rotate(-90deg);
 }
 
-.carousel-nav__button--prev {
-    width: 4rem; /* 64px */
-    height: 4rem;
-    border-color: var(--color-brand-magenta);
-
-    img {
-        transform: rotate(-90deg);
-    }
-}
-
-.carousel-nav__button--next {
-    width: 3.25rem; /* 52px */
-    height: 3.25rem;
-
-    img {
-        transform: scaleX(-1) rotate(-90deg);
-    }
+.carousel-nav__button--next img {
+    transform: scaleX(-1) rotate(-90deg);
 }
 
 .category--light .carousel-nav__button--next {
-    border-color: var(--color-text-secondary);
+    --button-round-border: var(--color-text-secondary);
 }
 
 // ---------- vignettes avec titre graphique (Figma « title-img ») ----------
@@ -269,7 +244,6 @@
 // voir le composant .button (button.scss)
 .economy__button {
     margin-top: var(--spacing-lg);
-    text-transform: uppercase;
 }
 
 // ---------- tablette ----------

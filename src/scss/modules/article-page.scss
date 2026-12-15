@@ -265,25 +265,9 @@
     }
 }
 
-.related__arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.875rem; /* 46px */
-    height: 2.875rem;
-    border: 1px solid var(--color-brand-magenta);
-    border-radius: 50%;
-    background: transparent;
-    cursor: pointer;
-
-    &:disabled {
-        opacity: 0.4;
-        cursor: default;
-    }
-
-    img {
-        transform: rotate(-90deg);
-    }
+// bouton rond : voir le composant .button-round (button.scss)
+.related__arrow img {
+    transform: rotate(-90deg);
 }
 
 .related__arrow--next img {

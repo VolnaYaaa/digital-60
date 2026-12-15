@@ -78,12 +78,8 @@ html:has(.menu[open]) {
     display: flex;
     align-items: center;
     gap: var(--spacing-md);
-    border: 0;
-    background: transparent;
     color: var(--color-text-inverse);
-    font: var(--font-weight-regular) 1.25rem / 1.1 var(--font-main);
-    letter-spacing: 0.02em;
-    cursor: pointer;
+    font-size: 1.25rem; /* 20px, typographie : voir .button */
 
     .menu-icon {
         color: var(--color-surface-editorial);
@@ -220,8 +216,6 @@ html:has(.menu[open]) {
         grid-column: 3;
         justify-self: end;
         font-size: 1.625rem; /* 26px */
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
     }
 
     .menu__rubrics {
