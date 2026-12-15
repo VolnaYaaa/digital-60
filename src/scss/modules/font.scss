@@ -29,10 +29,14 @@
     --tracking-h1: 0;
     --text-h2: var(--font-weight-semibold) 2.1rem/1.1 var(--font-main); /* majuscules */
     --tracking-h2: 0;
-    --text-subtitle-article: var(--font-weight-semibold) 1.25rem/1.4 var(--font-display); /* majuscules */
+    --text-subtitle-article: var(--font-weight-semibold) 1.125rem/1.4 var(--font-display); /* majuscules */
     --tracking-subtitle-article: 0.08em;
-    --text-subtitle-img: var(--font-weight-regular) 1.125rem/1.4 var(--font-display); /* majuscules */
+    --text-subtitle-img: var(--font-weight-regular) 0.875rem/1.4 var(--font-display); /* majuscules, subtext-img-desktop */
     --tracking-subtitle-img: 0.05em;
+    --text-title-article: var(--font-weight-semibold) 2.1rem/1.1 var(--font-main); /* majuscules, titile-desktop (33,6px) */
+    --tracking-title-article: 0;
+    --text-article: var(--font-weight-book) 1.25rem/1.4 var(--font-display); /* text-article-desktop */
+    --tracking-article: 0.02em;
     --text-body: var(--font-weight-regular) 1.25rem/1.4 var(--font-display); /* text-simple-400-desktop, text-big */
     --tracking-body: 0.02em;
     --text-interface: var(--font-weight-regular) 1.125rem/1.4 var(--font-display); /* text-interface-ml-400 */
@@ -43,7 +47,7 @@
     --tracking-link-underline: 0.02em;
     --text-breadcrumbs: var(--font-weight-regular) 1.25rem/normal var(--font-main); /* majuscules */
     --tracking-breadcrumbs: 0.02em;
-    --text-button: var(--font-weight-medium) 1.25rem/1 var(--font-display);
+    --text-button: var(--font-weight-regular) 1.25rem/1 var(--font-display); /* tous les boutons : 20px */
     --tracking-button: 0.02em;
     --text-input: var(--font-weight-regular) 1.25rem/1.4 var(--font-display); /* majuscules */
     --tracking-input: 0.08em;
@@ -59,6 +63,7 @@
     --tracking-h2-mobile: 0;
     --text-h3-mobile: var(--font-weight-medium) 0.84375rem/1.4 var(--font-display); /* majuscules */
     --tracking-h3-mobile: 0.08em;
+    --text-button-mobile: var(--font-weight-regular) 1rem/1 var(--font-display); /* tous les boutons : 16px */
     --text-title-article-mobile: var(--font-weight-medium) 1.375rem/1.2 var(--font-display); /* majuscules */
     --tracking-title-article-mobile: 0.04em;
     --text-subtitle-mobile: var(--font-weight-book) 0.84375rem/1.4 var(--font-display); /* majuscules */

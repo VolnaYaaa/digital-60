@@ -5,41 +5,36 @@
 }
 
 .article-top {
-    display: flex;
-    flex-direction: column;
-    gap: 1.625rem; /* 26px */
-    padding: 0 var(--grid-margin) 2rem;
+    padding: 0 var(--grid-margin) 1.625rem; /* 26px */
 }
 
-// auteur·e et relecture
+// auteur·e et relecture (dans la carte, sous le bord arrondi)
 .article-authors {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 1.0625rem; /* 17px */
-    color: var(--color-border-light);
-    font: var(--font-weight-regular) 0.75rem / 1.4 var(--font-display);
-    letter-spacing: 0.05em;
-    text-align: right;
+    justify-content: space-between;
+    color: var(--color-border-dark);
+    font: var(--text-subtitle-img-mobile);
+    letter-spacing: var(--tracking-subtitle-img-mobile);
     text-transform: uppercase;
 
     .creator-info {
         display: flex;
         flex-direction: column;
         gap: var(--spacing-sm);
+        padding-inline: var(--grid-margin);
     }
 
     .attribute {
         display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: var(--spacing-md);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
     }
 
     a {
-        color: var(--color-brand-yellow);
-        font-size: 1rem;
-        letter-spacing: 0.02em;
+        color: var(--color-accent-newsletter);
+        font: var(--text-body-mobile);
+        letter-spacing: var(--tracking-body-mobile);
         text-underline-offset: 25%;
     }
 }
@@ -233,22 +228,15 @@
         }
     }
 
-    li[hidden],
-    .definitions__button[hidden] {
+    li[hidden] {
         display: none;
     }
 }
 
+// « Charger plus » : voir le composant .button (button.scss)
 .definitions__button {
     align-self: flex-start;
     min-width: 11.1875rem; /* 179px */
-    padding: 0.75rem 1rem;
-    border: 0;
-    border-radius: var(--radius-full);
-    background: var(--color-brand-magenta);
-    color: var(--color-text-inverse);
-    font: var(--font-weight-medium) 0.84375rem / 1.3 var(--font-display);
-    cursor: pointer;
 }
 
 // « à lire aussi »
@@ -322,7 +310,12 @@
     overflow-x: auto;
     scroll-padding-inline: 2rem;
     scroll-snap-type: x mandatory;
+    scrollbar-width: none; /* barre de défilement masquée */
     list-style: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
 }
 
 .related__card {
@@ -359,6 +352,15 @@
     }
 }
 
+// carte coupée par le bord du carrousel (classe posée par article.js)
+.related__card {
+    transition: opacity 0.2s;
+
+    &.is-cut {
+        opacity: 0.4;
+    }
+}
+
 // très petits écrans : la date passe sous le temps de lecture
 @media (max-width: 359px) {
     .article-meta {
@@ -370,66 +372,109 @@
     }
 }
 
-@media (max-width: 1023px) {
-    // l'article en cours est mis en avant
-    .related__list:has(.is-active) .related__card:not(.is-active) {
-        opacity: 0.4;
-    }
-}
-
+// « desktop-home-page » : carte centrée de 888px, colonne de texte de 622px
 @media (min-width: 1024px) {
     .article-page {
-        padding-top: 2rem; /* 32px */
+        padding: 4rem var(--grid-margin); /* 64px */
     }
 
-    .article-top {
+    // pas de fil d'Ariane ni de marque-page sur le desktop
+    .article-top,
+    .article-card__bookmark {
+        display: none;
+    }
+
+    .article-card {
         gap: 2rem;
         width: 100%;
-        max-width: calc(54rem + 2 * var(--grid-margin));
+        max-width: 55.5rem; /* 888px */
         margin-inline: auto;
-        padding-bottom: 4rem; /* 64px */
+        border-radius: 2rem;
+        overflow: hidden;
+    }
+
+    // pas de compteur « 1/5 » sur le desktop
+    .related__counter {
+        display: none;
+    }
+
+    // les deux flèches sont groupées en bas, à 24px l'une de l'autre
+    .related__controls {
+        gap: 1.5rem;
+    }
+
+    .related__arrow--prev {
+        margin-top: auto;
+    }
+
+    .article-authors {
+        justify-content: center;
+        gap: 1.0625rem; /* 17px */
+        text-align: right;
+
+        .creator-info {
+            align-items: flex-end;
+        }
+
+        .attribute {
+            flex-direction: row;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+    }
+
+    .article-meta {
+        margin-inline: 1.5625rem; /* 25px */
+        padding-inline: 1rem 0;
     }
 
     .article-body {
-        font: var(--text-body);
-        letter-spacing: var(--tracking-body);
+        max-width: 38.875rem; /* 622px */
+        font: var(--text-article);
+        letter-spacing: var(--tracking-article);
+
+        > * {
+            padding-inline: 0;
+        }
 
         h1 {
-            font: var(--text-h1);
+            font: var(--text-title-article);
+            letter-spacing: var(--tracking-title-article);
         }
 
         h2 {
             font: var(--text-subtitle-article);
             letter-spacing: var(--tracking-subtitle-article);
         }
+
+        p {
+            text-indent: 0;
+        }
+    }
+
+    .article-body__takeaways ul {
+        padding-left: 1.875rem; /* 30px */
     }
 
     .article-body__figure figcaption {
+        padding-inline: 0;
         font: var(--text-subtitle-img);
         letter-spacing: var(--tracking-subtitle-img);
     }
 
-    .article-meta {
-        width: 100%;
-        max-width: 47.5rem;
-        margin-inline: auto;
-    }
+    .definitions {
+        max-width: 38.625rem; /* 618px */
+        margin-top: 0;
 
-    .definitions h2,
-    .related__controls h2 {
-        font: var(--text-h2);
-    }
+        // deux colonnes, deux rangées
+        ul {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.125rem; /* 18px */
+        }
 
-    .related__controls {
-        width: 14rem;
-    }
-
-    .related__list {
-        gap: 1.5rem;
-        justify-content: safe center;
-    }
-
-    .related__card {
-        width: 18.75rem; /* 300px */
+        li a {
+            height: 100%;
+        }
     }
 }

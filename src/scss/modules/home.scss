@@ -55,33 +55,6 @@
     text-transform: uppercase;
 }
 
-.category-header__button {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
-    padding: var(--spacing-md) var(--spacing-xl);
-    border-radius: var(--radius-pill);
-    background: var(--color-brand-magenta);
-    color: var(--color-text-inverse);
-    font: var(--text-link-article);
-    letter-spacing: 0.04em;
-    text-decoration: none;
-
-    img {
-        flex: none;
-        transform: rotate(-90deg) scaleY(-1);
-    }
-
-    &:hover {
-        text-decoration: underline;
-    }
-
-    &:focus-visible {
-        outline: 2px solid currentColor;
-        outline-offset: 2px;
-    }
-}
-
 .category-header__line {
     width: 100%;
     height: 0;
@@ -293,33 +266,10 @@
     list-style: none;
 }
 
+// voir le composant .button (button.scss)
 .economy__button {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
     margin-top: var(--spacing-lg);
-    padding: var(--spacing-md) var(--spacing-2xl);
-    border: 1.2px solid var(--color-brand-magenta);
-    border-radius: 7.5rem; /* 120px */
-    color: var(--color-text-inverse);
-    font: var(--text-link-article);
-    letter-spacing: 0.04em;
-    text-decoration: none;
     text-transform: uppercase;
-
-    img {
-        flex: none;
-        transform: rotate(-90deg) scaleY(-1);
-    }
-
-    &:hover {
-        background: var(--color-brand-magenta);
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--color-text-inverse);
-        outline-offset: 2px;
-    }
 }
 
 // ---------- tablette ----------

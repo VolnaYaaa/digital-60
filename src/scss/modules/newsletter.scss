@@ -59,22 +59,11 @@
     }
 }
 
+// voir le composant .button (button.scss)
 .newsletter__button {
     flex: none;
     height: 2.6875rem; /* 43px */
-    padding-inline: var(--spacing-md);
-    border: 0;
-    border-radius: 0.4375rem; /* 7px */
-    background: var(--color-brand-yellow);
-    color: var(--color-text-primary);
-    font: var(--font-weight-medium) 1rem / 1 var(--font-display);
-    letter-spacing: 0.04em;
-    cursor: pointer;
-
-    &:focus-visible {
-        outline: 2px solid var(--color-surface-editorial);
-        outline-offset: 2px;
-    }
+    padding-block: 0;
 }
 
 @media (min-width: 1024px) {
@@ -107,7 +96,5 @@
 
     .newsletter__button {
         padding-inline: 2.25rem; /* 36px */
-        font: var(--text-button);
-        letter-spacing: var(--tracking-button);
     }
 }

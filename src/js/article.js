@@ -20,7 +20,9 @@ document.querySelectorAll(".related").forEach((section) => {
   const cards = [...list.children];
   const previous = section.querySelector(".related__arrow--prev");
   const next = section.querySelector(".related__arrow--next");
-  const current = section.querySelector(".related__counter span");
+  const counter = section.querySelector(".related__counter");
+  const current = counter.querySelector("span");
+  counter.lastChild.textContent = `/${cards.length}`; // total = nombre de cartes
   let index = 0;
 
   const show = (target) => {
@@ -44,6 +46,17 @@ document.querySelectorAll(".related").forEach((section) => {
     show(index + 1);
     scrollToCurrent();
   });
+
+  // les cartes qui ne sont pas entièrement visibles deviennent transparentes
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-cut", entry.intersectionRatio < 0.98);
+      });
+    },
+    { root: list, threshold: [0, 0.25, 0.5, 0.75, 0.98, 1] }
+  );
+  cards.forEach((card) => observer.observe(card));
 
   show(0);
 });

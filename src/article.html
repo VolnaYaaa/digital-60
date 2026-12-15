@@ -12,17 +12,12 @@
     <include src="./components/menu.html"></include>
     <include src="./components/search.html" locals='{}'></include>
 
-    <!-- Figma « desktop-article » (bandeau) et « mobile-article » (contenu) -->
+    <!-- Figma « mobile-article » et « desktop-home-page » (page article) -->
     <main class="article-page">
         <div class="article-top">
             <nav class="breadcrumb-nav" aria-label="Fil d’Ariane">
                 <include src="./components/breadcrumb.html" locals='{"link":"sciences","name_article": "La mission Europa Clipper : à la recherche de vie extraterrestre dans les océans de Jupiter"}'></include>
             </nav>
-
-            <div class="article-authors">
-                <include src="./components/card-author-reviewer.html" locals='{"label":"Par","name": "Rémy Decourt", "role":"Journaliste"}'></include>
-                <include src="./components/card-author-reviewer.html" locals='{"label":"Relu","name": "Suzanne Lapauze", "role":"Secrétaire de rédaction"}'></include>
-            </div>
         </div>
 
         <article class="article-card">
@@ -30,6 +25,11 @@
                 <img src="./assets/img/icon/bookmark-icon.svg" width="33.2006" height="40.0011" alt="">
                 <small>from the Noun Project</small>
             </span>
+
+            <div class="article-authors">
+                <include src="./components/card-author-reviewer.html" locals='{"label":"Par","name": "Rémy Decourt", "role":"Journaliste"}'></include>
+                <include src="./components/card-author-reviewer.html" locals='{"label":"Relu","name": "Suzanne Lapauze", "role":"Secrétaire de rédaction"}'></include>
+            </div>
 
             <div class="article-meta">
                 <div class="article-meta__tag">
@@ -91,7 +91,7 @@
                     <li class="definitions__more"><a href="#">Orbitale : qu'est-ce que c'est ?</a></li>
                     <li class="definitions__more"><a href="#">La NASA : qu'est-ce que c'est ?</a></li>
                 </ul>
-                <button class="definitions__button" type="button" hidden>Charger plus</button>
+                <button class="button button--magenta definitions__button" type="button" hidden>Charger plus</button>
             </section>
 
             <section class="related" aria-labelledby="related-title">
@@ -100,7 +100,7 @@
                     <button class="related__arrow related__arrow--prev" type="button" aria-label="Article précédent">
                         <img src="./assets/img/icon/carousel-arrow.svg" width="19" height="16" alt="">
                     </button>
-                    <p class="related__counter" aria-live="polite"><span>1</span>/3</p>
+                    <p class="related__counter" aria-live="polite"><span>1</span>/4</p>
                     <button class="related__arrow related__arrow--next" type="button" aria-label="Article suivant">
                         <img src="./assets/img/icon/carousel-arrow.svg" width="19" height="16" alt="">
                     </button>
@@ -115,6 +115,10 @@
                         <a href="#">Un robot français va tenter l'impossible près de Mars : tomber, rebondir, se redresser et partir explorer l'inconnu !</a>
                     </li>
                     <li class="related__card">
+                        <img src="./assets/img/articles/Article-Image-3.webp" alt="">
+                        <a href="#">1 million de tirs laser sur Mars et des révélations surprenantes !</a>
+                    </li>
+                      <li class="related__card">
                         <img src="./assets/img/articles/Article-Image-3.webp" alt="">
                         <a href="#">1 million de tirs laser sur Mars et des révélations surprenantes !</a>
                     </li>

@@ -118,33 +118,21 @@
         gap: 1.5rem; /* 24px */
     }
 
+    // boutons : voir le composant .button (button.scss), taille 16px jusqu'à 1280px
     .header__subscribe,
     .header__login {
-        display: flex;
-        align-items: center;
         gap: 0.52rem; /* 8.33px */
         height: 2.5rem; /* 40px */
-        border-radius: 0.375rem; /* 6px */
-        font: var(--font-weight-medium) 1rem / 1 var(--font-display);
-        letter-spacing: 0.02em;
-        white-space: nowrap;
+        padding-block: 0;
+        font-size: 1rem;
     }
 
     .header__subscribe {
         padding-inline: 0.833rem; /* 13.33px */
-        background: var(--color-brand-yellow);
-        color: var(--color-text-primary);
     }
 
     .header__login {
         padding-inline: 1.25rem; /* 20px */
-        background: var(--color-brand-blue);
-    }
-
-    .header__divider {
-        width: 1px;
-        height: 16px;
-        background: currentColor;
     }
 
     // flèche vers la droite
