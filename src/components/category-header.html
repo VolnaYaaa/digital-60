@@ -1,0 +1,15 @@
+<!-- Figma « Category Header » : titre, bouton « Voir tout les articles », filet et date -->
+<header class="category-header">
+    <div class="category-header__row">
+        <h2 class="category-header__title" id="{{id}}">{{title}}</h2>
+        <a class="category-header__button" href="{{this.link || '#'}}">
+            Voir tout les articles
+            <img src="./assets/img/home/arrow-button.svg" width="15" height="13.165" alt="">
+        </a>
+    </div>
+    <hr class="category-header__line">
+    <p class="category-header__date">
+        <img src="./assets/img/icon/openbook-icon.svg" width="30" height="21" alt="">
+        <time datetime="{{datetime}}">{{date}}</time>
+    </p>
+</header>

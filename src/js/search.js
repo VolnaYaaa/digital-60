@@ -1,6 +1,40 @@
 // Panneau de recherche : envoi, fermeture et réouverture.
 // À l'envoi, l'événement "search:submit" est émis avec detail.query.
 // Un élément avec data-search-open="search-panel" rouvre le panneau.
+import { articles } from "./search-data.js";
+
+const arrowSrc = new URL("../assets/img/icon/next-arrow-icon.svg", import.meta.url);
+
+// minuscules, sans accents : « Noël » et « noel » se valent
+const normalize = (text) =>
+  text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+const escapeHtml = (text) =>
+  text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+// tous les mots de la requête doivent se retrouver dans le titre, les tags ou l'auteur·e
+const searchArticles = (query) => {
+  const words = normalize(query).split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  return articles.filter((article) => {
+    const haystack = normalize(`${article.title} ${article.tags} ${article.author || ""}`);
+    return words.every((word) => haystack.includes(word));
+  });
+};
+
+const resultHtml = (article) => `
+  <article class="preview-text">
+    <p class="preview-text__tags">${escapeHtml(article.tags)}</p>
+    <h3 class="preview-text__title">${escapeHtml(article.title)}</h3>
+    <a class="preview-text__link" href="${escapeHtml(article.link)}" aria-label="Lire plus : ${escapeHtml(article.title)}">
+      Lire plus
+      <span class="preview-text__arrow"><img src="${arrowSrc}" width="13.75" height="12.068" alt=""></span>
+    </a>
+  </article>`;
+
 document.querySelectorAll(".search").forEach((panel) => {
   const form = panel.querySelector(".search__form");
   const input = panel.querySelector(".search__input");
@@ -8,11 +42,18 @@ document.querySelectorAll(".search").forEach((panel) => {
   const status = panel.querySelector(".search__status");
   const output = panel.querySelector(".search__query");
   const icon = panel.querySelector(".menu-icon");
+  const results = panel.querySelector(".search__results");
+  const count = panel.querySelector(".search__count");
   let opener = null;
 
   const showQuery = (query) => {
     output.textContent = `" ${query} "`;
     status.hidden = query === "";
+
+    const found = searchArticles(query);
+    results.innerHTML = found.map(resultHtml).join("");
+    count.textContent =
+      query === "" ? "" : found.length ? `(${found.length})` : "— aucun résultat";
   };
 
   const close = () => {
@@ -32,10 +73,14 @@ document.querySelectorAll(".search").forEach((panel) => {
 
     if (event.target === input && input.value) {
       input.value = "";
+      showQuery("");
     } else {
       close();
     }
   });
+
+  // recherche au fil de la frappe
+  input.addEventListener("input", () => showQuery(input.value.trim()));
 
   form.addEventListener("submit", (event) => {
     // pas encore de moteur de recherche : on évite le rechargement

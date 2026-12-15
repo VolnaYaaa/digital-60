@@ -1,0 +1,393 @@
+// Figma « desktop-home-page » : rubriques (vidéos + articles) et section Économie
+@use "sass:math";
+
+@function rem($px) {
+    @return math.div($px, 16) * 1rem;
+}
+
+:root {
+    --font-micro: "halyard-micro", var(--font-display);
+}
+
+.home {
+    background: var(--color-surface-dark);
+    color: var(--color-text-inverse);
+}
+
+// ---------- rubrique (Actualités Suisse, Société) ----------
+.category {
+    --category-line: var(--color-border-dark);
+    --category-date: var(--color-surface-subtle);
+    --category-gap: var(--spacing-lg);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    padding: var(--spacing-2xl) var(--grid-margin);
+    color: var(--color-text-inverse);
+}
+
+.category--light {
+    --category-line: var(--color-text-secondary);
+    --category-date: var(--color-text-secondary);
+
+    background: var(--color-surface-muted);
+    color: var(--color-text-primary);
+}
+
+.category-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem; /* 12px */
+}
+
+.category-header__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+}
+
+.category-header__title {
+    font: var(--font-weight-medium) 1.3125rem / 1.4 var(--font-display); /* 21px, 33.6px dès 1024 */
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.category-header__button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-pill);
+    background: var(--color-brand-magenta);
+    color: var(--color-text-inverse);
+    font: var(--text-link-article);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+
+    img {
+        flex: none;
+        transform: rotate(-90deg) scaleY(-1);
+    }
+
+    &:hover {
+        text-decoration: underline;
+    }
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+}
+
+.category-header__line {
+    width: 100%;
+    height: 0;
+    border: 0;
+    border-top: 1px solid var(--category-line);
+}
+
+.category-header__date {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--category-date);
+    font: var(--text-breadcrumbs);
+    letter-spacing: var(--tracking-breadcrumbs);
+    font-feature-settings: "ss01";
+    text-transform: uppercase;
+
+    img {
+        opacity: 0.7;
+    }
+}
+
+.category--dark .category-header__date img {
+    filter: invert(1); /* icône noire → claire sur fond sombre */
+}
+
+.category__grid {
+    display: grid;
+    gap: var(--spacing-xl);
+}
+
+.category__videos {
+    display: grid;
+    gap: var(--category-gap);
+}
+
+.category__texts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    list-style: none;
+}
+
+// flèches précédent / suivant (desktop uniquement : pas de maquette mobile)
+.carousel-nav {
+    display: none;
+}
+
+.carousel-nav__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-full);
+    background: transparent;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+}
+
+.carousel-nav__button--prev {
+    width: 4rem; /* 64px */
+    height: 4rem;
+    border-color: var(--color-brand-magenta);
+
+    img {
+        transform: rotate(-90deg);
+    }
+}
+
+.carousel-nav__button--next {
+    width: 3.25rem; /* 52px */
+    height: 3.25rem;
+
+    img {
+        transform: scaleX(-1) rotate(-90deg);
+    }
+}
+
+.category--light .carousel-nav__button--next {
+    border-color: var(--color-text-secondary);
+}
+
+// ---------- vignettes avec titre graphique (Figma « title-img ») ----------
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1; /* au-dessus du voile */
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    font-family: var(--font-micro);
+    font-weight: 900;
+    text-transform: uppercase;
+
+    > span {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        white-space: nowrap;
+    }
+}
+
+// les positions sont en % de la vignette (406 × 416 px dans la maquette)
+.video-overlay__mois {
+    top: 0;
+    left: percentage(math.div(251.5, 406));
+    color: var(--color-text-inverse);
+    font-size: rem(47.25);
+    line-height: 1.4;
+}
+
+.video-overlay__pub {
+    top: percentage(math.div(55.9, 416));
+    left: percentage(math.div(251.5, 406));
+    width: percentage(math.div(154.5, 406));
+    height: percentage(math.div(67.5, 416));
+    background: var(--color-brand-magenta);
+    color: var(--color-surface-editorial);
+    font-size: rem(50.25);
+}
+
+.video-overlay__enfants {
+    top: percentage(math.div(123.4, 416));
+    left: percentage(math.div(190, 406));
+    width: percentage(math.div(216, 406));
+    height: percentage(math.div(81, 416));
+    background: var(--color-time-fresh-dark);
+    color: var(--color-brand-magenta);
+    font-size: rem(35.25);
+    line-height: 0.9;
+}
+
+.video-overlay--benevolat {
+    border-radius: var(--radius-sm);
+}
+
+.video-overlay__label {
+    top: percentage(math.div(20, 416));
+    left: percentage(math.div(130, 406));
+    width: percentage(math.div(211.5, 406));
+    height: percentage(math.div(43.5, 416));
+    background: var(--color-brand-blue);
+    color: var(--color-surface-editorial);
+    font-size: rem(27);
+}
+
+.video-overlay__engagement {
+    top: percentage(math.div(60.5, 416));
+    left: percentage(math.div(212.5, 406));
+    width: percentage(math.div(183, 406));
+    height: percentage(math.div(52.5, 416));
+    background: var(--color-surface-light);
+    color: var(--color-brand-blue);
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-medium);
+    font-size: rem(24.75);
+    letter-spacing: 0.08em;
+}
+
+.video-overlay__bien {
+    top: percentage(math.div(108.5, 416));
+    left: percentage(math.div(194.5, 406));
+    width: percentage(math.div(211.5, 406));
+    height: percentage(math.div(37.5, 416));
+    background: var(--color-brand-magenta);
+    color: var(--color-text-inverse);
+    font-size: rem(18.75);
+}
+
+// ---------- section Économie ----------
+.economy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xl);
+    max-width: 79.5rem; /* 1272px + marges */
+    margin-inline: auto;
+    padding: var(--spacing-2xl) var(--grid-margin) var(--spacing-2xl);
+}
+
+.economy__title {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    width: 100%;
+    color: var(--color-border-light);
+    font: var(--text-link-article);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    &::before,
+    &::after {
+        content: "";
+        flex: 1;
+        border-top: 1px solid var(--color-border-dark);
+    }
+}
+
+.economy__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl) var(--spacing-lg);
+    width: 100%;
+    list-style: none;
+}
+
+.economy__button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md) var(--spacing-2xl);
+    border: 1.2px solid var(--color-brand-magenta);
+    border-radius: 7.5rem; /* 120px */
+    color: var(--color-text-inverse);
+    font: var(--text-link-article);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    img {
+        flex: none;
+        transform: rotate(-90deg) scaleY(-1);
+    }
+
+    &:hover {
+        background: var(--color-brand-magenta);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-text-inverse);
+        outline-offset: 2px;
+    }
+}
+
+// ---------- tablette ----------
+@media (min-width: 640px) {
+    .economy__list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .category__texts {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 768px) {
+    .category__videos {
+        grid-template-columns: repeat(2, minmax(0, 25.375rem));
+    }
+}
+
+// ---------- desktop ----------
+@media (min-width: 1024px) {
+    .category {
+        --category-gap: var(--spacing-lg); /* 24px */
+
+        padding-block: 4rem 5.5rem; /* 64px 88px */
+        gap: 2.5rem; /* 40px */
+    }
+
+    .category--light {
+        --category-gap: var(--spacing-xl); /* 32px */
+    }
+
+    .category-header__title {
+        font-size: 2.1rem; /* 33.6px */
+    }
+
+    .category__grid {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-lg);
+    }
+
+    .category__texts {
+        display: flex;
+        flex: none;
+        width: 18.75rem; /* 300px */
+    }
+
+    .carousel-nav {
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-lg);
+    }
+
+    .economy {
+        padding-block: 6rem 7rem; /* 96px 112px */
+        gap: 3rem;
+    }
+
+    .economy__list {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .economy__button {
+        margin-top: var(--spacing-xl);
+    }
+}

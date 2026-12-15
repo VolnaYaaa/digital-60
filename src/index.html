@@ -1,17 +1,116 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Digital Trois Cent 60</title>
     <meta property="og:title" content="Actualités Suisse" />
-    <meta property="og:description" content="Regardez nos courtes vidéos quotidiennes : les décisions clés des autorités, les changements de lois et l'actualité des cantons expliqués simplement"/>
+    <meta property="og:description" content="Regardez nos courtes vidéos quotidiennes : les décisions clés des autorités, les changements de lois et l’actualité des cantons expliqués simplement"/>
     <meta property="og:image" content="https://www.example.com/images/og-image.jpg"/>
     <link rel="stylesheet" href="scss/main.scss" />
     <link rel="stylesheet" href="https://use.typekit.net/xzy2loj.css">
   </head>
-  <body>
-    <a href="article.html">article</a>
+  <body class="home">
+    <include src="./components/header.html"></include>
+    <include src="./components/menu.html"></include>
+    <include src="./components/search.html" locals='{}'></include>
+
+    <!-- Figma « desktop-home-page » -->
+    <main>
+        <section class="category category--dark" aria-labelledby="cat-suisse">
+            <include src="./components/category-header.html" locals='{"id":"cat-suisse","title":"Actualités Suisse","date":"01.12.2026","datetime":"2026-12-01"}'></include>
+
+            <div class="category__grid">
+                <include src="./components/carousel-nav.html" locals='{}'></include>
+
+                <div class="category__videos">
+                    <!-- vignette avec titre graphique -->
+                    <article class="preview-video">
+                        <div class="preview-video__media">
+                            <img class="preview-video__image" src="./assets/img/home/video-pub.webp" alt="">
+                            <div class="video-overlay" aria-hidden="true">
+                                <span class="video-overlay__mois">Mois</span>
+                                <span class="video-overlay__pub">pub</span>
+                                <span class="video-overlay__enfants">pour les<br>enfants</span>
+                            </div>
+                            <p class="preview-video__duration">01:10</p>
+                        </div>
+                        <p class="preview-video__time">
+                            <img src="./assets/img/icon/time-green.svg" width="24" height="24" alt="">
+                            <span>Il y a 10 min</span>
+                        </p>
+                        <h3 class="preview-video__title">
+                            <a class="preview-video__link" href="#">Moins de pub pour de la malbouffe ciblant les enfants dès 2027</a>
+                        </h3>
+                    </article>
+                <include src="./components/preview-article.html" locals='{"type":"video","theme":"","image":"./assets/img/home/video-peres-noel.webp","alt":"","duration":"00:25","time":"Il y a 15 min","title":"Les Pères Noël de Lindt sont moins suisses qu’on le croit","link":"#"}'></include>
+                </div>
+
+                <ul class="category__texts">
+                <li><include src="./components/preview-article.html" locals='{"type":"text","theme":"dark","tags":"#fribourg #traditions #noël #culture","title":"Fribourg se prépare à accueillir Saint-Nicolas","link":"#"}'></include></li>
+                <li><include src="./components/preview-article.html" locals='{"type":"text","theme":"dark","tags":"#noël #sorties #artisanat #tourisme","title":"Les marchés de Noël illuminent la Suisse","link":"#"}'></include></li>
+                <li><include src="./components/preview-article.html" locals='{"type":"text","theme":"dark","tags":"#fribourg #gastronomie #noël #saveurs","title":"Les spécialités culinaires de Fribourg en fête","link":"#"}'></include></li>
+                <li><include src="./components/preview-article.html" locals='{"type":"text","theme":"dark","tags":"#traditions #noël #famille #convivialité","title":"Les traditions familiales autour de Noël à Fribourg","link":"#"}'></include></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="category category--light" aria-labelledby="cat-societe">
+            <include src="./components/category-header.html" locals='{"id":"cat-societe","title":"Société","date":"01.12.2026","datetime":"2026-12-01"}'></include>
+
+            <div class="category__grid">
+                <include src="./components/carousel-nav.html" locals='{"theme":"light"}'></include>
+
+                <div class="category__videos">
+                    <article class="preview-video preview-video--light">
+                        <div class="preview-video__media">
+                            <img class="preview-video__image" src="./assets/img/home/video-societe-1.webp" alt="">
+                            <div class="video-overlay video-overlay--benevolat" aria-hidden="true">
+                                <span class="video-overlay__label">Bénévolat</span>
+                                <span class="video-overlay__engagement">engagement</span>
+                                <span class="video-overlay__bien">qui fait du bien</span>
+                            </div>
+                            <p class="preview-video__duration">02:05</p>
+                        </div>
+                        <p class="preview-video__time">
+                            <img src="./assets/img/icon/time-icon.svg" width="24" height="24" alt="">
+                            <span>Il y a 30 min</span>
+                        </p>
+                        <h3 class="preview-video__title">
+                            <a class="preview-video__link" href="#">Le bénévolat, un engagement qui fait du bien</a>
+                        </h3>
+                    </article>
+                <include src="./components/preview-article.html" locals='{"type":"video","theme":"light","image":"./assets/img/home/video-societe-2.webp","alt":"","duration":"01:10","time":"Il y a 10 min","title":"Les Pères Noël de Lindt sont moins suisses qu’on le croit","link":"#"}'></include>
+                </div>
+
+                <ul class="category__texts">
+                <li><include src="./components/preview-article.html" locals='{"type":"text","theme":"light","tags":"#logement #générations #solidarité #étudiants","title":"Colocation entre générations : un toit, deux mondes","link":"#"}'></include></li>
+                <li><include src="./components/preview-article.html" locals='{"type":"text","theme":"light","tags":"#solitude #fêtes #entraide #bien-être","title":"Fêtes de fin d’année : quand la solitude pèse plus fort","link":"#"}'></include></li>
+                <li><include src="./components/preview-article.html" locals='{"type":"text","theme":"light","tags":"#logement #étudiants #solidarité #projets","title":"Projets de cohabitation étudiant : un espace d’entraide","link":"#"}'></include></li>
+                <li><include src="./components/preview-article.html" locals='{"type":"text","theme":"light","tags":"#écologie #communauté #partage #cohabitation","title":"Espaces verts partagés : une initiative pour la nature et l’entraide","link":"#"}'></include></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="economy" aria-labelledby="cat-economie">
+            <h2 class="economy__title" id="cat-economie"><span>Économie</span></h2>
+
+            <ul class="economy__list">
+                <li><include src="./components/preview-article.html" locals='{"author":"Amélie Dubois","title":"L’impact de l’inflation sur le pouvoir d’achat","image":"./assets/img/home/eco-1.webp","alt":"","tags":"#logement #générations #solidarité #étudiants","link":"#"}'></include></li>
+                <li><include src="./components/preview-article.html" locals='{"author":"Elena Rossi","title":"Télétravail : trouver l’équilibre entre maison et bureau","image":"./assets/img/home/eco-2.webp","alt":"","tags":"#travail #télétravail #famille","link":"#"}'></include></li>
+                <li><include src="./components/preview-article.html" locals='{"author":"Lucas Vonlanthen","title":"Seconde main : la mode qui change nos habitudes","image":"./assets/img/home/eco-3.webp","alt":"","tags":"#consommation #mode #durabilité","link":"#"}'></include></li>
+                <li><include src="./components/preview-article.html" locals='{"author":"Pierre-Alain Jordan","title":"Ados et réseaux sociaux : en parler plutôt qu’interdire","image":"./assets/img/home/eco-4.webp","alt":"","tags":"#réseaux-sociaux #éducation #parentalité","link":"#"}'></include></li>
+            </ul>
+
+            <a class="economy__button" href="#">
+                Voir tout les articles
+                <img src="./assets/img/home/arrow-button-outline.svg" width="11.585" height="13.2" alt="">
+            </a>
+        </section>
+    </main>
+
+    <include src="./components/newsletter.html"></include>
+    <include src="./components/footer.html"></include>
 
     <script src="js/main.js" type="module"></script>
   </body>

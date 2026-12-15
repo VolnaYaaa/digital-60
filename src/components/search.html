@@ -22,12 +22,10 @@
         <p class="search__status" aria-live="polite">
             <span class="search__label">Résultats pour :</span>
             <span class="search__query">" {{this.query || ''}} "</span>
+            <span class="search__count"></span>
         </p>
     </div>
 
-    <!-- résultats d'exemple tirés de la maquette -->
-    <div class="search__results">
-        <include src="./components/preview-article.html" locals='{"type":"text","tags":"#fribourg #traditions #noël #culture","title":"Fribourg se prépare à accueillir Saint-Nicolas","link":"article.html"}'></include>
-        <include src="./components/preview-article.html" locals='{"type":"text","tags":"#noël #sorties #artisanat #tourisme","title":"Les marchés de Noël illuminent la Suisse","link":"article.html"}'></include>
-    </div>
+    <!-- résultats générés par js/search.js -->
+    <div class="search__results"></div>
 </section>
