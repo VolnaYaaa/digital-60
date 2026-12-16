@@ -20,9 +20,7 @@
         <h3 class="preview-text__title">{{title}}</h3>
         <a class="preview-text__link" href="{{link}}" aria-label="Lire plus : {{title}}">
             Lire plus
-            <span class="preview-text__arrow">
-                <img src="{{this.theme === 'dark' ? './assets/img/icon/next-arrow-light-icon.svg' : './assets/img/icon/next-arrow-icon.svg'}}" width="13.75" height="12.068" alt="">
-            </span>
+            <span class="preview-text__arrow" aria-hidden="true"></span>
         </a>
     </article>
 </elseif>

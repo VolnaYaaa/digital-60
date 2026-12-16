@@ -90,7 +90,7 @@
     align-items: center;
     gap: var(--spacing-sm);
     color: var(--category-date);
-    font: var(--font-weight-regular) 0.84375rem / normal var(--font-main); /* 13.5px */
+    font: var(--font-weight-regular) 0.84375rem / normal var(--font-main);
     letter-spacing: 0.02em;
     font-feature-settings: "ss01";
     text-transform: uppercase;
@@ -139,7 +139,7 @@
 }
 
 .category__videos {
-    gap: 0.75rem; /* 12px */
+    gap: 0.75rem;
 }
 
 // flèches précédent / suivant (desktop uniquement : pas de maquette mobile)
@@ -263,10 +263,10 @@
 .economy__title {
     display: flex;
     align-items: center;
-    gap: 0.9375rem; /* 15px */
+    gap: 0.9375rem;
     width: 100%;
     color: var(--color-border-light);
-    font: var(--font-weight-regular) 0.84375rem / 1.4 var(--font-display); /* 13.5px */
+    font: var(--font-weight-regular) 0.84375rem / 1.4 var(--font-display);
     letter-spacing: 0.08em;
 
     &::before,
@@ -303,7 +303,7 @@
     }
 
     .category-header {
-        gap: 0.75rem; /* 12px */
+        gap: 0.75rem;
         padding-right: 0;
     }
 
@@ -319,7 +319,7 @@
         font-size: 1rem;
 
         img {
-            width: 0.9375rem; /* 15px */
+            width: 0.9375rem;
         }
     }
 
@@ -371,18 +371,18 @@
 // ---------- desktop ----------
 @media (min-width: 1024px) {
     .category {
-        --category-gap: var(--spacing-lg); /* 24px */
+        --category-gap: var(--spacing-lg);
 
-        padding-block: 4rem 5.5rem; /* 64px 88px */
-        gap: 2.5rem; /* 40px */
+        padding-block: 4rem 5.5rem;
+        gap: 2.5rem;
     }
 
     .category--light {
-        --category-gap: var(--spacing-xl); /* 32px */
+        --category-gap: var(--spacing-xl);
     }
 
     .category-header__title {
-        font-size: 2.1rem; /* 33.6px */
+        font-size: 2.1rem;
     }
 
     .category-header__button {
@@ -400,7 +400,7 @@
         display: flex;
         flex: none;
         flex-direction: column;
-        width: 18.75rem; /* 300px */
+        width: 18.75rem;
     }
 
     .carousel-nav {
@@ -412,7 +412,7 @@
     }
 
     .economy {
-        padding-block: 6rem 7rem; /* 96px 112px */
+        padding-block: 6rem 7rem;
         gap: 3rem;
     }
 

@@ -1,5 +1,30 @@
-// Page article : « Charger plus » et carrousel « à lire aussi ».
+// Page article : marque-page, « Charger plus » et carrousel « à lire aussi ».
 import { markCutCards } from "./cut-cards.js";
+
+// marque-page : enregistre l'article (mémorisé dans le navigateur) avec un petit rebond
+document.querySelectorAll(".article-meta__bookmark").forEach((button) => {
+  const key = `bookmark:${location.pathname}`;
+  // le libellé reste fixe : aria-pressed indique si l'article est enregistré
+  const setSaved = (saved) => button.setAttribute("aria-pressed", String(saved));
+
+  setSaved(localStorage.getItem(key) === "1");
+
+  button.addEventListener("click", () => {
+    const saved = button.getAttribute("aria-pressed") !== "true";
+    setSaved(saved);
+    if (saved) localStorage.setItem(key, "1");
+    else localStorage.removeItem(key);
+
+    // relance l'animation à chaque enregistrement
+    button.classList.remove("is-animating");
+    if (saved) {
+      void button.offsetWidth;
+      button.classList.add("is-animating");
+    }
+  });
+
+  button.addEventListener("animationend", () => button.classList.remove("is-animating"));
+});
 
 document.querySelectorAll(".definitions").forEach((section) => {
   const hiddenItems = section.querySelectorAll(".definitions__more");

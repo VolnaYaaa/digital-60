@@ -10,7 +10,7 @@
     position: relative;
     flex: none;
     width: 31px;
-    height: 1.437rem; /* 22.991px */
+    height: 1.437rem;
 
     &::before,
     &::after {
@@ -48,7 +48,7 @@
 
 // Variante de l'en-tête : trois barres, celle du milieu plus courte
 .menu-icon--burger {
-    height: 1.625rem; /* 26px */
+    height: 1.625rem;
 
     &::before {
         transform: translateY(-11px);

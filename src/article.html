@@ -17,11 +17,6 @@
         </div>
 
         <article class="article-card">
-            <span class="article-card__bookmark" aria-hidden="true">
-                <img src="./assets/img/icon/bookmark-icon.svg" width="33.2006" height="40.0011" alt="">
-                <small>from the Noun Project</small>
-            </span>
-
             <div class="article-authors">
                 <include src="./components/card-author-reviewer.html" locals='{"label":"Par","name": "Rémy Decourt", "role":"Journaliste"}'></include>
                 <include src="./components/card-author-reviewer.html" locals='{"label":"Relu","name": "Suzanne Lapauze", "role":"Secrétaire de rédaction"}'></include>
@@ -31,9 +26,10 @@
                 <div class="article-meta__tag">
                     <include src="./components/time-date.html" locals='{"stats":"LECTURE : 9 min"}'></include>
                 </div>
-                <span class="article-meta__book" aria-hidden="true">
-                    <img src="./assets/img/icon/openbook-icon.svg" width="23" height="16.1" alt="">
-                </span>
+                <!-- Figma « btn/bookmark » : enregistrer l'article (état gardé par article.js) -->
+                <button class="article-meta__bookmark" type="button" aria-pressed="false" aria-label="Enregistrer l’article">
+                    <icon src="./assets/img/icon/bookmark-icon.svg" class="article-meta__bookmark-icon" aria-hidden="true" focusable="false"></icon>
+                </button>
                 <div class="article-meta__tag article-meta__tag--date">
                     <include src="./components/time-date.html" locals='{"stats":"23.09.2019 - 08h"}'></include>
                 </div>

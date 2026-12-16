@@ -1,11 +1,11 @@
 // Figma « mobile-article » (base) et « desktop-article » (≥ 1024px)
 .article-page {
-    padding-top: 1.1875rem; /* 19px */
+    padding-top: 1.1875rem;
     background: var(--color-surface-dark);
 }
 
 .article-top {
-    padding: 0 var(--grid-margin) 1.625rem; /* 26px */
+    padding: 0 var(--grid-margin) 1.625rem;
 }
 
 // auteur·e et relecture (dans la carte, sous le bord arrondi)
@@ -45,28 +45,9 @@
     flex-direction: column;
     gap: 2rem;
     padding-top: 2rem;
-    border-radius: 2rem 2rem 0 0; /* 32px */
+    border-radius: 2rem 2rem 0 0;
     background: var(--color-surface-editorial);
     color: var(--color-text-primary);
-}
-
-// marque-page (décoratif), à cheval sur le bord de la carte
-.article-card__bookmark {
-    position: absolute;
-    top: -22px;
-    left: 2.375rem; /* 38px */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 3rem; /* 48px */
-    padding-top: 4px;
-
-    small {
-        margin-top: 4px;
-        color: var(--color-text-muted);
-        font-size: 5px;
-        white-space: nowrap;
-    }
 }
 
 // temps de lecture et date
@@ -98,25 +79,70 @@
     text-transform: uppercase;
 }
 
-.article-meta__book {
+// Figma « btn/bookmark » (05 · Buttons — States) : gris par défaut, magenta au survol,
+// violet à l'appui et une fois l'article enregistré, avec un petit rebond
+.article-meta__bookmark {
     display: flex;
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 2.1875rem; /* 35px */
+    width: 2.1875rem;
     height: 2.1875rem;
-    border: 1px solid var(--color-text-primary);
+    padding: 0;
+    border: 1px solid var(--color-brand-magenta);
     border-radius: var(--spacing-xs);
-    opacity: 0.4;
+    background: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+        color: var(--color-brand-magenta);
+    }
+
+    &:active,
+    &[aria-pressed="true"] {
+        color: var(--color-brand-purple);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-brand-magenta);
+        outline-offset: 2px;
+    }
+
+    &.is-animating .article-meta__bookmark-icon {
+        animation: bookmark-save 0.35s ease-out;
+    }
+}
+
+.article-meta__bookmark-icon {
+    width: 1.0625rem;
+    height: 1.3125rem;
+}
+
+@keyframes bookmark-save {
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .article-meta__bookmark {
+        transition: none;
+    }
+
+    .article-meta__bookmark.is-animating .article-meta__bookmark-icon {
+        animation: none;
+    }
 }
 
 // texte de l'article
 .article-body {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem; /* 24px */
+    gap: 1.5rem;
     width: 100%;
-    max-width: 47.5rem; /* 760px */
+    max-width: 47.5rem;
     margin-inline: auto;
     font: var(--text-body-mobile);
     letter-spacing: var(--tracking-body-mobile);
@@ -139,7 +165,7 @@
     }
 
     p {
-        text-indent: 0.625rem; /* 10px */
+        text-indent: 0.625rem;
         text-wrap: pretty;
     }
 }
@@ -197,7 +223,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.125rem; /* 18px */
+    gap: 1.125rem;
     width: calc(100% - 2 * var(--grid-margin));
     max-width: calc(47.5rem - 2 * var(--grid-margin));
     margin: 0.625rem auto 0;
@@ -245,7 +271,7 @@
 
 .definitions__button {
     align-self: flex-start;
-    min-width: 11.1875rem; /* 179px */
+    min-width: 11.1875rem;
     padding: 0.75rem 1rem;
     border-radius: var(--radius-full);
     border:  var(--color-brand-magenta);
@@ -259,7 +285,7 @@
 .related {
     display: flex;
     overflow: hidden;
-    border-bottom-right-radius: 1.625rem; /* 26px */
+    border-bottom-right-radius: 1.625rem;
     background: var(--color-surface-card-glass);
 }
 
@@ -270,7 +296,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--spacing-md);
-    width: 7.1875rem; /* 115px */
+    width: 7.1875rem;
     padding: 1.5rem 1rem;
     background: var(--color-surface-dark);
     color: var(--color-border-light);
@@ -285,7 +311,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2.875rem; /* 46px */
+    width: 2.875rem;
     height: 2.875rem;
     border: 1px solid var(--color-brand-magenta);
     border-radius: 50%;
@@ -320,9 +346,9 @@
     display: flex;
     flex: 1;
     align-items: flex-start;
-    gap: 2.25rem; /* 36px */
+    gap: 2.25rem;
     min-width: 0;
-    padding: 2.875rem 2rem; /* 46px */
+    padding: 2.875rem 2rem;
     overflow-x: auto;
     scroll-padding-inline: 2rem;
     scroll-snap-type: x mandatory;
@@ -340,7 +366,7 @@
     flex: none;
     flex-direction: column;
     gap: var(--spacing-md);
-    width: 10rem; /* 160px */
+    width: 10rem;
     scroll-snap-align: start;
     font: var(--text-h3-mobile);
     letter-spacing: var(--tracking-h3-mobile);
@@ -377,33 +403,33 @@
     }
 }
 
-// dès 360px : temps de lecture, livre et date sur une ligne
+// dès 360px : temps de lecture, marque-page et date sur une ligne
 @media (min-width: 360px) {
     .article-meta {
         flex-wrap: nowrap;
     }
 
+    // même base que « Lecture » : les deux plaquettes ont la même largeur
     .article-meta__tag--date {
-        flex-basis: auto;
+        flex-basis: 0;
     }
 }
 
 // « desktop-home-page » : carte centrée de 888px, colonne de texte de 622px
 @media (min-width: 1024px) {
     .article-page {
-        padding: 4rem var(--grid-margin); /* 64px */
+        padding: 4rem var(--grid-margin);
     }
 
-    // pas de fil d'Ariane ni de marque-page sur le desktop
-    .article-top,
-    .article-card__bookmark {
+    // pas de fil d'Ariane sur le desktop
+    .article-top {
         display: none;
     }
 
     .article-card {
         gap: 2rem;
         width: 100%;
-        max-width: 55.5rem; /* 888px */
+        max-width: 55.5rem;
         margin-inline: auto;
         border-radius: 2rem;
         overflow: hidden;
@@ -425,7 +451,7 @@
 
     .article-authors {
         justify-content: center;
-        gap: 1.0625rem; /* 17px */
+        gap: 1.0625rem;
         text-align: right;
 
         .creator-info {
@@ -437,15 +463,11 @@
             align-items: center;
             gap: var(--spacing-md);
         }
-    }
-
-    .article-meta {
-        margin-inline: 1.5625rem; /* 25px */
-        padding-inline: 1rem 0;
+    
     }
 
     .article-body {
-        max-width: 38.875rem; /* 622px */
+        max-width: 38.875rem;
         font: var(--text-article);
         letter-spacing: var(--tracking-article);
 
@@ -469,7 +491,7 @@
     }
 
     .article-body__takeaways ul {
-        padding-left: 1.875rem; /* 30px */
+        padding-left: 1.875rem;
     }
 
     .article-body__figure figcaption {
@@ -479,14 +501,14 @@
     }
 
     .definitions {
-        max-width: 38.625rem; /* 618px */
+        max-width: 38.625rem;
         margin-top: 0;
 
         // deux colonnes, deux rangées
         ul {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 1.125rem; /* 18px */
+            gap: 1.125rem;
         }
 
         li a {

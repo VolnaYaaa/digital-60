@@ -3,8 +3,6 @@
 // Un élément avec data-search-open="search-panel" rouvre le panneau.
 import { articles } from "./search-data.js";
 
-const arrowSrc = new URL("../assets/img/icon/next-arrow-icon.svg", import.meta.url);
-
 // minuscules, sans accents : « Noël » et « noel » se valent
 const normalize = (text) =>
   text
@@ -31,7 +29,7 @@ const resultHtml = (article) => `
     <h3 class="preview-text__title">${escapeHtml(article.title)}</h3>
     <a class="preview-text__link" href="${escapeHtml(article.link)}" aria-label="Lire plus : ${escapeHtml(article.title)}">
       Lire plus
-      <span class="preview-text__arrow"><img src="${arrowSrc}" width="13.75" height="12.068" alt=""></span>
+      <span class="preview-text__arrow" aria-hidden="true"></span>
     </a>
   </article>`;
 

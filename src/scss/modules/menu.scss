@@ -67,7 +67,7 @@ html:has(.menu[open]) {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    padding-bottom: 1.1875rem; /* 19px */
+    padding-bottom: 1.1875rem;
     border-bottom: 1px solid var(--color-border-dark);
 }
 
@@ -92,8 +92,8 @@ html:has(.menu[open]) {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--spacing-lg);
-    margin-top: 1.1875rem; /* 19px */
-    font: var(--font-weight-semibold) 1.625rem / 1.1 var(--font-main); /* 26px */
+    margin-top: 1.1875rem;
+    font: var(--font-weight-semibold) 1.625rem / 1.1 var(--font-main);
 
     /* « Rubriques » : flèche au bout de la ligne */
     li:has(.menu__rubrics-arrow) {
@@ -131,9 +131,9 @@ html:has(.menu[open]) {
 // boutons : voir le composant .button (button.scss), ici seulement la taille
 .menu__subscribe,
 .menu__login {
-    gap: 0.625rem; /* 10px */
+    gap: 0.625rem;
     min-height: 3rem;
-    font-size: 0.84375rem; /* 13.5px */
+    font-size: 0.84375rem;
 }
 
 .menu__badge {
@@ -166,7 +166,7 @@ html:has(.menu[open]) {
 .menu__login {
     align-self: center;
     width: 100%;
-    max-width: 19.125rem; /* 306px */
+    max-width: 19.125rem;
 }
 
 .menu__secondary {
@@ -176,7 +176,7 @@ html:has(.menu[open]) {
 @media (min-width: 1024px) {
     .menu {
         --menu-gap: clamp(3rem, 9.2vw, 8.25rem); /* 132px à 1440px */
-        padding: 1.5rem var(--grid-margin) 7.5rem; /* 24px, 120px */
+        padding: 1.5rem var(--grid-margin) 7.5rem;
 
         &[open] {
             grid-template-columns: minmax(0, 624fr) minmax(0, 516fr);
@@ -201,7 +201,7 @@ html:has(.menu[open]) {
     .menu__close {
         grid-column: 3;
         justify-self: end;
-        font-size: 1.625rem; /* 26px */
+        font-size: 1.625rem;
     }
 
     .menu__rubrics {
@@ -218,7 +218,7 @@ html:has(.menu[open]) {
 
     .menu__aside {
         position: relative;
-        gap: 2.5rem; /* 40px */
+        gap: 2.5rem;
         margin-top: 0;
 
         /* séparateur entre les deux colonnes */
@@ -234,10 +234,10 @@ html:has(.menu[open]) {
     }
 
     .menu__subscribe {
-        gap: 0.8125rem; /* 13px */
-        min-height: 3.9rem; /* 62.4px */
+        gap: 0.8125rem;
+        min-height: 3.9rem;
         padding-inline: 1.3rem;
-        font-size: 1.125rem; /* 18px */
+        font-size: 1.125rem;
     }
 
     .menu__badge {
@@ -262,7 +262,7 @@ html:has(.menu[open]) {
 
     .menu__login {
         max-width: none;
-        min-height: 3.5rem; /* 56px */
+        min-height: 3.5rem;
     }
 
     .menu__secondary {
@@ -282,7 +282,7 @@ html:has(.menu[open]) {
     }
 
     .menu__terms {
-        width: 8.625rem; /* 138px */
+        width: 8.625rem;
         padding-top: 1.5rem;
         border-top: 1px solid var(--color-brand-magenta);
 
@@ -297,14 +297,14 @@ html:has(.menu[open]) {
         flex-direction: column;
         justify-content: space-between;
         align-self: end;
-        height: 14.75rem; /* 236px */
+        height: 14.75rem;
         padding: 0.25rem 0 0.625rem;
 
         a {
             display: flex;
             align-items: center;
             gap: var(--spacing-sm);
-            height: 2.5rem; /* 40px */
+            height: 2.5rem;
             border-bottom: 1px solid var(--color-brand-magenta);
             color: var(--color-brand-magenta);
             font: var(--font-weight-regular) 0.84375rem / 1.4 var(--font-display);

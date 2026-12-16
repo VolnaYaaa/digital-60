@@ -99,7 +99,7 @@
 
 // forme
 .button--square {
-    border-radius: 0.4375rem; /* 7px */
+    border-radius: 0.4375rem;
 }
 
 // tailles
@@ -133,7 +133,7 @@
 //   taille   : 46px par défaut, .button-round--md (52px) | .button-round--lg (64px)
 //   contour  : magenta par défaut, .button-round--neutral pour le contour gris
 .button-round {
-    --button-round-size: 2.875rem; /* 46px */
+    --button-round-size: 2.875rem;
     --button-round-border: var(--color-brand-magenta);
 
     display: flex;
@@ -175,11 +175,11 @@
 }
 
 .button-round--md {
-    --button-round-size: 3.25rem; /* 52px */
+    --button-round-size: 3.25rem;
 }
 
 .button-round--lg {
-    --button-round-size: 4rem; /* 64px */
+    --button-round-size: 4rem;
 }
 
 .button-round--neutral {
