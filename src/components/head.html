@@ -1,4 +1,5 @@
-<!-- <head> commun : locals='{"title":"…","description":"…","image":"./assets/img/…"}' -->
+<!-- <head> commun : locals='{"title":"…","description":"…","page":"article.html","image":"og-home","imageAlt":"…"}'
+     image : nom d'un JPG de assets/img/og/ (1,91:1), publié sans hash sous img/ pour garder une adresse fixe -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{{title}}</title>
@@ -10,8 +11,14 @@
 <meta property="og:locale" content="fr_CH" />
 <meta property="og:title" content="{{title}}" />
 <meta property="og:description" content="{{description}}" />
-<meta property="og:image" content="{{image}}" />
+<meta property="og:url" content="https://anastasiia-chobu.at-eikon.ch/trois-cent-60/{{this.page || ''}}" />
+<!-- les réseaux sociaux exigent une adresse absolue -->
+<meta property="og:image" content="https://anastasiia-chobu.at-eikon.ch/trois-cent-60/img/{{image}}.jpg" />
+<meta property="og:image:alt" content="{{imageAlt}}" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://anastasiia-chobu.at-eikon.ch/trois-cent-60/img/{{image}}.jpg" />
+<!-- schema.org : fait aussi copier l'image dans le build par Parcel -->
+<meta itemprop="image" content="./assets/img/og/{{image}}.jpg" />
 
 <!-- favicons (Figma « favicon ») -->
 <link rel="icon" type="image/svg+xml" sizes="32x32" href="./assets/img/favicon/favicon-32.svg" />

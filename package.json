@@ -18,6 +18,7 @@
   "parcel-namer-rewrite": {
     "rules": {
       "(.*)\\.(webmanifest)": "$1.$2",
+      ".*(og-[a-z]+)\\.(jpg)": "img/$1.$2",
       "(.*)\\.(css)": "css/$1{.hash}.$2",
       "(.*)\\.(js)": "js/$1{.hash}.$2",
       "(.*)\\.(woff|woff2?)": "fonts/$1.$2",
