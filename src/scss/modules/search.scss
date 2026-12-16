@@ -1,4 +1,4 @@
-// Figma « panneau recherche »
+
 .search {
     display: flex;
     flex-direction: column;
@@ -17,7 +17,7 @@
         transform: translateY(-1rem);
     }
 
-    /* reste affiché le temps de l'animation de fermeture */
+
     &[hidden] {
         display: none;
         opacity: 0;
@@ -37,7 +37,7 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-md);
-    color: var(--color-text-muted); /* typographie : voir .button */
+    color: var(--color-text-muted); 
 }
 
 .search__body {
@@ -75,7 +75,7 @@
 
     &:focus {
         outline: none;
-        box-shadow: 0 1.5px 0 var(--color-brand-blue); /* trait plus épais au focus */
+        box-shadow: 0 1.5px 0 var(--color-brand-blue); 
     }
 }
 
@@ -95,7 +95,7 @@
     }
 }
 
-// loupe et étoile, positionnées comme dans la maquette
+
 .search__glass,
 .search__star {
     position: absolute;

@@ -1,4 +1,4 @@
-// Figma « mobile-menu » (base) et « desktop-menu » (≥ 1024px)
+
 .menu {
     position: fixed;
     inset: 0;
@@ -41,7 +41,7 @@
     a {
         text-decoration: none;
 
-        // les boutons (.button) gardent leur propre état de survol
+      
         &:not(.button):hover {
             text-decoration: underline;
         }
@@ -58,7 +58,6 @@
     }
 }
 
-// la page ne défile pas derrière le menu
 html:has(.menu[open]) {
     overflow: hidden;
 }
@@ -80,7 +79,7 @@ html:has(.menu[open]) {
     align-items: center;
     gap: var(--spacing-md);
     color: var(--color-text-inverse);
-    font-size: 1.25rem; /* 20px, typographie : voir .button */
+    font-size: 1.25rem; 
 
     .menu-icon {
         color: inherit;
@@ -95,7 +94,7 @@ html:has(.menu[open]) {
     margin-top: 1.1875rem;
     font: var(--font-weight-semibold) 1.625rem / 1.1 var(--font-main);
 
-    /* « Rubriques » : flèche au bout de la ligne */
+    
     li:has(.menu__rubrics-arrow) {
         align-self: stretch;
 
@@ -107,7 +106,7 @@ html:has(.menu[open]) {
     }
 }
 
-// flèche vers le bas
+
 .menu__rubrics-arrow {
     width: 11px;
     height: 10px;
@@ -128,7 +127,7 @@ html:has(.menu[open]) {
     border-block: 1px solid var(--color-border-dark);
 }
 
-// boutons : voir le composant .button (button.scss), ici seulement la taille
+
 .menu__subscribe,
 .menu__login {
     gap: 0.625rem;
@@ -175,7 +174,7 @@ html:has(.menu[open]) {
 
 @media (min-width: 1024px) {
     .menu {
-        --menu-gap: clamp(3rem, 9.2vw, 8.25rem); /* 132px à 1440px */
+        --menu-gap: clamp(3rem, 9.2vw, 8.25rem); 
         padding: 1.5rem var(--grid-margin) 7.5rem;
 
         &[open] {
@@ -221,7 +220,7 @@ html:has(.menu[open]) {
         gap: 2.5rem;
         margin-top: 0;
 
-        /* séparateur entre les deux colonnes */
+        
         &::before {
             content: "";
             position: absolute;

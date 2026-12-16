@@ -1,6 +1,4 @@
-// Cartes d'aperçu : mobile d'abord (Figma « mobile-home-page »), grandes cartes dès 640px
 
-// Figma « Article Card » — carte prévue pour un fond sombre
 .preview-article {
     position: relative; /* zone cliquable du lien */
     display: flex;
@@ -56,13 +54,13 @@
     text-box: trim-start cap alphabetic;
 }
 
-// liens des cartes
+
 .preview-article__link,
 .preview-video__link,
 .preview-text__link {
     text-decoration: none;
 
-    /* toute la carte est cliquable */
+   
     &::after {
         content: "";
         position: absolute;
@@ -83,9 +81,9 @@
     }
 }
 
-// Figma « video-card » — fond sombre par défaut, --light pour fond blanc
+
 .preview-video {
-    position: relative; /* zone cliquable du lien */
+    position: relative;
     display: flex;
     flex-direction: column;
     flex: none;
@@ -96,7 +94,7 @@
 .preview-video__media {
     position: relative;
 
-    /* voile sombre sur la vignette (overlay-900-40) */
+   
     &::after {
         content: "";
         position: absolute;
@@ -125,7 +123,7 @@
     bottom: 0;
     padding: var(--spacing-sm) 0.75rem;
     border-radius: var(--radius-full);
-    z-index: 1; /* au-dessus du voile */
+    z-index: 1; 
     background: var(--color-surface-overlay);
     color: var(--color-text-inverse);
     text-box: trim-both cap alphabetic;
@@ -172,9 +170,9 @@
     }
 }
 
-// Figma « Article Card » sans image — carte prévue pour un fond clair
+
 .preview-text {
-    position: relative; /* zone cliquable du lien */
+    position: relative; 
     display: flex;
     flex-direction: column;
     flex: none;
@@ -220,7 +218,7 @@
     letter-spacing: 0.08em;
     text-box: trim-both cap alphabetic;
 
-    // survol : texte magenta · appui : violet
+   
     &:hover {
         color: var(--color-brand-magenta);
         text-decoration: none;
@@ -235,8 +233,7 @@
     }
 }
 
-// flèche pointant vers la droite, dessinée en masque : elle prend la couleur du texte
-// (survol magenta, appui violet, blanche sur fond sombre)
+
 .preview-text__arrow {
     display: flex;
     flex: none;
@@ -251,13 +248,13 @@
         width: 0.859375rem;
         height: 0.75425rem;
         background: currentColor;
-        // chemin relatif à main.scss, où ce module est compilé
+        
         mask: url("../assets/img/icon/next-arrow-icon.svg") center / contain no-repeat;
         transform: rotate(-90deg) scaleY(-1);
     }
 }
 
-// variante pour fond sombre
+
 .preview-text--dark {
     color: var(--color-surface-tint);
 
@@ -266,7 +263,7 @@
     }
 }
 
-// ---------- dès 640px : cartes de la maquette desktop ----------
+
 @media (min-width: 640px) {
     .preview-article {
         max-width: 18.75rem;
@@ -328,7 +325,6 @@
 
     .preview-text__tags {
         font-size: 1.0546875rem;
-        /* laisse la place aux jambages (g, j, p) sans décaler la mise en page */
         padding-bottom: 0.3em;
         margin-bottom: -0.3em;
     }
@@ -339,7 +335,7 @@
 
     .preview-text__link {
         gap: 0.78125rem;
-        margin-top: 0.625rem; /* 20px avec le gap */
+        margin-top: 0.625rem; 
         padding-block: 0.46875rem;
         font-size: 1.0546875rem;
     }

@@ -504,7 +504,6 @@
         max-width: 38.625rem;
         margin-top: 0;
 
-        // deux colonnes, deux rangées
         ul {
             display: grid;
             grid-template-columns: repeat(2, 1fr);

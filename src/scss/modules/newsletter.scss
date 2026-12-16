@@ -1,4 +1,4 @@
-// Figma « Newsletter Section » mobile (base) et desktop (≥ 1024px)
+
 .newsletter {
     display: flex;
     flex-direction: column;
@@ -30,7 +30,7 @@
     }
 }
 
-// mobile : le bouton occupe toute la largeur, sous le champ e-mail
+
 .newsletter__form {
     display: flex;
     flex-direction: column;
@@ -51,7 +51,7 @@
 
     &::placeholder {
         color: var(--color-border-light);
-        letter-spacing: 0.02em; /* l'adresse reste entière sur mobile */
+        letter-spacing: 0.02em;
     }
 
     &:focus-visible {
@@ -60,7 +60,7 @@
     }
 }
 
-// voir le composant .button (button.scss)
+
 .newsletter__button {
     padding: var(--spacing-md);
 }
@@ -88,7 +88,7 @@
         letter-spacing: var(--tracking-body);
     }
 
-    // desktop : champ et bouton sur une ligne
+    
     .newsletter__form {
         flex-direction: row;
         align-items: flex-end;
