@@ -1,4 +1,6 @@
 // Page article : « Charger plus » et carrousel « à lire aussi ».
+import { markCutCards } from "./cut-cards.js";
+
 document.querySelectorAll(".definitions").forEach((section) => {
   const hiddenItems = section.querySelectorAll(".definitions__more");
   const button = section.querySelector(".definitions__button");
@@ -47,16 +49,7 @@ document.querySelectorAll(".related").forEach((section) => {
     scrollToCurrent();
   });
 
-  // les cartes qui ne sont pas entièrement visibles deviennent transparentes
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        entry.target.classList.toggle("is-cut", entry.intersectionRatio < 0.98);
-      });
-    },
-    { root: list, threshold: [0, 0.25, 0.5, 0.75, 0.98, 1] }
-  );
-  cards.forEach((card) => observer.observe(card));
+  markCutCards(list);
 
   show(0);
 });

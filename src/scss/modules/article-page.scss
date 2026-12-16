@@ -223,20 +223,33 @@
         text-decoration: none;
         text-transform: uppercase;
 
+        // survol : fond orange · appui : fond noir, texte blanc
         &:hover {
-            background: var(--color-surface-light);
+            background: var(--color-accent-orange);
+        }
+
+        &:active {
+            background: var(--color-surface-dark);
+            color: var(--color-text-inverse);
         }
     }
 
-    li[hidden] {
+    li[hidden],
+    .definitions__button[hidden] {
         display: none;
     }
 }
 
-// « Charger plus » : voir le composant .button (button.scss)
 .definitions__button {
     align-self: flex-start;
     min-width: 11.1875rem; /* 179px */
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-full);
+    border:  var(--color-brand-magenta);
+    color: var(--color-text-inverse);
+    font: var(--font-weight-regular) 1rem / 1 var(--font-display); /* comme les autres boutons */
+    letter-spacing: 0.04em;
+    cursor: pointer;
 }
 
 // « à lire aussi »
@@ -265,9 +278,25 @@
     }
 }
 
-// bouton rond : voir le composant .button-round (button.scss)
-.related__arrow img {
-    transform: rotate(-90deg);
+.related__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.875rem; /* 46px */
+    height: 2.875rem;
+    border: 1px solid var(--color-brand-magenta);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: default;
+    }
+
+    img {
+        transform: rotate(-90deg);
+    }
 }
 
 .related__arrow--next img {
@@ -460,5 +489,11 @@
         li a {
             height: 100%;
         }
+    }
+
+    .definitions__button {
+        font: var(--text-button);
+        letter-spacing: var(--tracking-button);
+        
     }
 }

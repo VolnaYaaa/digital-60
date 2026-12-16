@@ -11,6 +11,13 @@
     --button-color: inherit;
     --button-border: transparent;
 
+    // états (Figma « 05 · Buttons — States ») : survol → violet, appui → fond noir + contour
+    --button-hover-bg: var(--color-brand-purple);
+    --button-hover-color: var(--button-color);
+    --button-active-bg: var(--color-surface-dark);
+    --button-active-border: var(--color-brand-magenta);
+    --button-active-color: var(--button-color);
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -31,7 +38,14 @@
     }
 
     &:hover {
-        text-decoration: underline;
+        background: var(--button-hover-bg);
+        color: var(--button-hover-color);
+    }
+
+    &:active {
+        border-color: var(--button-active-border);
+        background: var(--button-active-bg);
+        color: var(--button-active-color);
     }
 
     &:focus-visible {
@@ -49,23 +63,24 @@
 .button--yellow {
     --button-bg: var(--color-brand-yellow);
     --button-color: var(--color-text-primary);
+    --button-hover-bg: var(--color-accent-newsletter); /* #FABE00 */
+    --button-active-border: var(--color-accent-newsletter);
+    --button-active-color: var(--color-accent-newsletter);
 }
 
 .button--blue {
     --button-bg: var(--color-brand-blue);
     --button-color: var(--color-surface-editorial);
+    --button-active-border: var(--color-brand-blue);
 }
 
 // avec contour, sans fond : le fond apparaît au survol
 .button--outline {
     --button-border: var(--color-brand-magenta);
     --button-color: var(--color-text-inverse);
-
-    &:hover {
-        --button-bg: var(--color-brand-magenta);
-
-        text-decoration: none;
-    }
+    --button-hover-bg: var(--color-brand-magenta);
+    --button-active-bg: var(--color-brand-purple);
+    --button-active-border: var(--color-brand-purple);
 }
 
 // texte seul (avec icône éventuelle), sans fond ni contour ni marges : « Close » du menu et de la recherche
@@ -74,9 +89,12 @@
     border-radius: 0;
     line-height: 1.1;
 
-    &:hover {
-        text-decoration: none;
-    }
+    // survol : texte et icône magenta · appui : violet
+    --button-hover-bg: transparent;
+    --button-hover-color: var(--color-brand-magenta);
+    --button-active-bg: transparent;
+    --button-active-border: transparent;
+    --button-active-color: var(--color-brand-purple);
 }
 
 // forme
@@ -132,6 +150,22 @@
     &:disabled {
         opacity: 0.4;
         cursor: default;
+    }
+
+    // survol : fond magenta, icône blanche · appui : fond violet
+    &:hover:not(:disabled) {
+        border-color: var(--color-brand-magenta);
+        background: var(--color-brand-magenta);
+    }
+
+    &:active:not(:disabled) {
+        border-color: var(--color-brand-purple);
+        background: var(--color-brand-purple);
+    }
+
+    &:hover:not(:disabled) img,
+    &:active:not(:disabled) img {
+        filter: brightness(0) invert(1);
     }
 
     &:focus-visible {
