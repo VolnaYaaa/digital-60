@@ -17,6 +17,7 @@
   "homepage": "https://github.com/eikon-frontend/starterkit",
   "parcel-namer-rewrite": {
     "rules": {
+      "(.*)\\.(webmanifest)": "$1.$2",
       "(.*)\\.(css)": "css/$1{.hash}.$2",
       "(.*)\\.(js)": "js/$1{.hash}.$2",
       "(.*)\\.(woff|woff2?)": "fonts/$1.$2",
@@ -30,7 +31,9 @@
     }
   },
   "devDependencies": {
+    "@parcel/packager-raw-url": "^2.12.0",
     "@parcel/transformer-sass": "^2.12.0",
+    "@parcel/transformer-webmanifest": "^2.12.0",
     "parcel": "^2.12.0",
     "parcel-namer-rewrite": "^2.10.3-rc.2",
     "posthtml-extend": "^0.6.5",

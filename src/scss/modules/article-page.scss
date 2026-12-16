@@ -74,6 +74,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
     gap: var(--spacing-md);
     padding: 0 var(--grid-margin) 1.5rem;
     border-bottom: 1px solid var(--color-border-light);
@@ -91,7 +92,9 @@
     white-space: nowrap;
 }
 
+// < 360px : la date passe sous le temps de lecture
 .article-meta__tag--date {
+    flex-basis: 100%;
     text-transform: uppercase;
 }
 
@@ -374,14 +377,14 @@
     }
 }
 
-// très petits écrans : la date passe sous le temps de lecture
-@media (max-width: 359px) {
+// dès 360px : temps de lecture, livre et date sur une ligne
+@media (min-width: 360px) {
     .article-meta {
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
     }
 
     .article-meta__tag--date {
-        flex-basis: 100%;
+        flex-basis: auto;
     }
 }
 

@@ -27,21 +27,10 @@
 
     <div class="menu__aside">
         <div class="menu__subscription">
-            <a class="button button--yellow button--square menu__subscribe" href="#">
-                <img class="menu__badge" src="./assets/img/logo/SVG/logo-badge.svg" width="40.3" height="18.3851" alt="">
-                <span class="button__divider menu__divider" aria-hidden="true"></span>
-                <span>S’abonner à partir de 10chf / mois</span>
-                <span class="menu__subscribe-arrow">
-                    <img src="./assets/img/icon/menu-arrow-black.svg" width="14.3" height="12.5507" alt="">
-                </span>
-            </a>
+            <include src="./components/button-subscribe.html" locals='{"block":"menu"}'></include>
         </div>
 
-        <a class="button button--blue button--square menu__login" href="#">
-            <img src="./assets/img/icon/profile-icon.svg" width="16" height="16" alt="">
-            <span class="button__divider menu__divider" aria-hidden="true"></span>
-            <span>Se connecter</span>
-        </a>
+        <include src="./components/button-login.html" locals='{"block":"menu"}'></include>
 
         <!-- liens et réseaux : desktop uniquement, comme dans la maquette -->
         <div class="menu__secondary">

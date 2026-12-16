@@ -27,17 +27,16 @@
 
 .footer__grid {
     display: grid;
-    grid-template-columns: auto minmax(0, 8.4375rem); /* réseaux : 135px */
+    grid-template-columns: minmax(0, 1fr); /* < 360px : liens et réseaux l'un sous l'autre */
     justify-content: space-between;
     align-items: end;
     column-gap: var(--spacing-md);
     row-gap: 4rem;
 }
 
-// très petits écrans : liens et réseaux l'un sous l'autre
-@media (max-width: 359px) {
+@media (min-width: 360px) {
     .footer__grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: auto minmax(0, 8.4375rem); /* réseaux : 135px */
     }
 }
 

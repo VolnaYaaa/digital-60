@@ -1,3 +1,5 @@
+// Cartes d'aperçu : mobile d'abord (Figma « mobile-home-page »), grandes cartes dès 640px
+
 // Figma « Article Card » — carte prévue pour un fond sombre
 .preview-article {
     position: relative; /* zone cliquable du lien */
@@ -5,7 +7,6 @@
     flex-direction: column;
     gap: var(--spacing-sm);
     width: 100%;
-    max-width: 18.75rem; /* 300px */
     padding-left: var(--spacing-md);
     border-left: 1px solid var(--color-border-dark);
 }
@@ -40,7 +41,7 @@
 
 .preview-article__image {
     width: 100%;
-    aspect-ratio: 282 / 260;
+    height: 10rem; /* 160px (mobile) */
     object-fit: cover;
     border-radius: var(--radius-sm);
 }
@@ -87,9 +88,9 @@
     position: relative; /* zone cliquable du lien */
     display: flex;
     flex-direction: column;
+    flex: none;
     gap: 0.625rem; /* 10px */
-    width: 100%;
-    max-width: 25.375rem; /* 406px */
+    width: 14.875rem; /* 238px (mobile) */
 }
 
 .preview-video__media {
@@ -100,29 +101,29 @@
         content: "";
         position: absolute;
         inset: 0;
-        border-radius: var(--radius-lg);
+        border-radius: var(--radius-sm);
         background: var(--overlay-900-40-color);
     }
 }
 
 .preview-video__image {
     width: 100%;
-    aspect-ratio: 406 / 416;
+    aspect-ratio: 238 / 254;
     object-fit: cover;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-sm);
 }
 
 .preview-video__duration,
 .preview-video__time {
-    font: var(--text-link-article);
-    letter-spacing: var(--tracking-link-article);
+    font: var(--font-weight-regular) 0.84375rem / 1.4 var(--font-display); /* 13.5px */
+    letter-spacing: 0.04em;
 }
 
 .preview-video__duration {
     position: absolute;
-    right: 1.5rem; /* 24px */
-    bottom: 1.375rem; /* 22px */
-    padding: 0.75rem 1.5rem; /* 12px 24px */
+    right: 0;
+    bottom: 0;
+    padding: var(--spacing-sm) 0.75rem; /* 8px 12px */
     border-radius: var(--radius-full);
     z-index: 1; /* au-dessus du voile */
     background: var(--color-surface-overlay);
@@ -134,10 +135,15 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
-    height: 1.5rem; /* 24px */
+    height: 1.0625rem; /* 17px */
     color: var(--color-timestamp);
     font-feature-settings: "ss01";
     text-transform: uppercase;
+
+    img {
+        width: 1.0625rem;
+        height: 1.0625rem;
+    }
 
     span {
         text-box: trim-both cap alphabetic;
@@ -146,8 +152,8 @@
 
 .preview-video__title {
     color: var(--color-surface-editorial);
-    font: var(--font-weight-medium) var(--font-size-h5) / 1.4 var(--font-display);
-    letter-spacing: 0.08em;
+    font: var(--text-h3-mobile); /* 13.5px */
+    letter-spacing: var(--tracking-h3-mobile);
     text-transform: uppercase;
     text-wrap: pretty;
 }
@@ -171,11 +177,11 @@
     position: relative; /* zone cliquable du lien */
     display: flex;
     flex-direction: column;
+    flex: none;
     align-items: flex-start;
-    gap: 0.625rem; /* 10px */
-    width: 100%;
-    max-width: 18.75rem; /* 300px */
-    padding-inline: 0.625rem; /* 10px */
+    gap: var(--spacing-sm);
+    width: 15rem; /* 240px (mobile) */
+    padding-inline: var(--spacing-sm);
     border-left: 1px solid var(--color-border-dark);
     color: var(--color-text-primary);
 }
@@ -186,12 +192,9 @@
     white-space: nowrap;
     text-overflow: ellipsis;
     color: var(--color-text-muted);
-    font: var(--font-weight-book) 1.0546875rem / 1.4 var(--font-display); /* 16.875px */
+    font: var(--text-tag-mobile); /* 13.5px */
     letter-spacing: var(--tracking-tag-mobile);
     text-box: trim-both cap alphabetic;
-    /* laisse la place aux jambages (g, j, p) sans décaler la mise en page */
-    padding-bottom: 0.3em;
-    margin-bottom: -0.3em;
 }
 
 .preview-text__title {
@@ -200,7 +203,7 @@
     -webkit-line-clamp: 2;
     line-clamp: 2;
     overflow: hidden;
-    font: var(--font-weight-regular) 1.25rem / 1.2 var(--font-display);
+    font: var(--font-weight-regular) 1rem / 1.2 var(--font-display);
     letter-spacing: 0.04em;
     font-feature-settings: "ss08", "ss12", "ss15", "ss16", "ss17", "liga" 0;
     text-transform: uppercase;
@@ -209,11 +212,11 @@
 .preview-text__link {
     display: flex;
     align-items: center;
-    gap: 0.78125rem; /* 12.5px */
-    margin-top: 0.625rem; /* 20px avec le gap */
-    padding-block: 0.46875rem; /* 7.5px */
+    gap: 0.625rem; /* 10px */
+    margin-top: var(--spacing-sm); /* 16px avec le gap */
+    padding-block: 0.375rem; /* 6px */
     border-bottom: 1px solid var(--color-brand-magenta);
-    font: var(--font-weight-regular) 1.0546875rem / 1.4 var(--font-display);
+    font: var(--text-link-xs-mobile); /* 13.5px */
     letter-spacing: 0.08em;
     text-box: trim-both cap alphabetic;
 
@@ -255,80 +258,81 @@
     }
 }
 
-// ---------- mobile (Figma « mobile-home-page ») : cartes plus petites ----------
-@media (max-width: 639px) {
+// ---------- dès 640px : cartes de la maquette desktop ----------
+@media (min-width: 640px) {
     .preview-article {
-        max-width: none;
+        max-width: 18.75rem; /* 300px */
     }
 
     .preview-article__image {
-        aspect-ratio: auto;
-        height: 10rem; /* 160px */
-    }
-
-    .preview-text {
-        flex: none;
-        gap: var(--spacing-sm);
-        width: 15rem; /* 240px */
-        max-width: none;
-        padding-inline: var(--spacing-sm);
-    }
-
-    .preview-text__tags {
-        font-size: 0.84375rem; /* 13.5px */
-        padding-bottom: 0;
-        margin-bottom: 0;
-    }
-
-    .preview-text__title {
-        font-size: 1rem;
-        letter-spacing: 0.04em;
-    }
-
-    .preview-text__link {
-        gap: 0.625rem; /* 10px */
-        margin-top: var(--spacing-sm);
-        padding-block: 0.375rem; /* 6px */
-        font-size: 0.84375rem;
+        height: auto;
+        aspect-ratio: 282 / 260;
     }
 
     .preview-video {
-        flex: none;
-        width: 14.875rem; /* 238px */
-        max-width: none;
+        flex: initial;
+        width: 100%;
+        max-width: 25.375rem; /* 406px */
     }
 
     .preview-video__media::after,
     .preview-video__image {
-        border-radius: var(--radius-sm);
+        border-radius: var(--radius-lg);
     }
 
     .preview-video__image {
-        aspect-ratio: 238 / 254;
+        aspect-ratio: 406 / 416;
     }
 
     .preview-video__duration,
     .preview-video__time {
-        font-size: 0.84375rem;
-        letter-spacing: 0.04em;
+        font: var(--text-link-article);
+        letter-spacing: var(--tracking-link-article);
     }
 
     .preview-video__duration {
-        right: 0;
-        bottom: 0;
-        padding: var(--spacing-sm) 0.75rem;
+        right: 1.5rem; /* 24px */
+        bottom: 1.375rem; /* 22px */
+        padding: 0.75rem 1.5rem; /* 12px 24px */
     }
 
     .preview-video__time {
-        height: 1.0625rem; /* 17px */
+        height: 1.5rem; /* 24px */
 
         img {
-            width: 17px;
-            height: 17px;
+            width: 1.5rem;
+            height: 1.5rem;
         }
     }
 
     .preview-video__title {
-        font-size: 0.84375rem;
+        font: var(--font-weight-medium) var(--font-size-h5) / 1.4 var(--font-display);
+        letter-spacing: 0.08em;
+    }
+
+    .preview-text {
+        flex: initial;
+        gap: 0.625rem; /* 10px */
+        width: 100%;
+        max-width: 18.75rem; /* 300px */
+        padding-inline: 0.625rem; /* 10px */
+    }
+
+    .preview-text__tags {
+        font-size: 1.0546875rem; /* 16.875px */
+        /* laisse la place aux jambages (g, j, p) sans décaler la mise en page */
+        padding-bottom: 0.3em;
+        margin-bottom: -0.3em;
+    }
+
+    .preview-text__title {
+        font-size: 1.25rem;
+    }
+
+    .preview-text__link {
+        gap: 0.78125rem; /* 12.5px */
+        margin-top: 0.625rem; /* 20px avec le gap */
+        padding-block: 0.46875rem; /* 7.5px */
+        font-size: 1.0546875rem;
     }
 }

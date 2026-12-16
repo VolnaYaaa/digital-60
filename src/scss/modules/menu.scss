@@ -141,12 +141,13 @@ html:has(.menu[open]) {
     height: 14px;
 }
 
-.menu__divider {
+.menu__subscribe .button__divider,
+.menu__login .button__divider {
     height: 14px;
 }
 
 // flèche vers la droite
-.menu__subscribe-arrow {
+.menu__arrow {
     display: flex;
     flex: none;
     align-items: center;
@@ -244,12 +245,12 @@ html:has(.menu[open]) {
         height: 18.3851px;
     }
 
-    .menu__subscribe .menu__divider {
+    .menu__subscribe .button__divider {
         width: 1.3px;
         height: 18.2px;
     }
 
-    .menu__subscribe-arrow {
+    .menu__arrow {
         width: 12.551px;
         height: 14.3px;
 

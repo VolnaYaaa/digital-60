@@ -1,4 +1,5 @@
-// Figma « desktop-home-page » : rubriques (vidéos + articles) et section Économie
+// Accueil, mobile d'abord (Figma « mobile-home-page »), puis tablette (≥ 640px) et desktop (≥ 1024px)
+// rubriques (vidéos + articles) et section Économie
 @use "sass:math";
 
 @function rem($px) {
@@ -27,8 +28,8 @@
 
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-xl);
-    padding: var(--spacing-2xl) var(--grid-margin);
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg) 0 var(--spacing-xl) var(--grid-margin); /* les carrousels débordent à droite */
     color: var(--color-text-inverse);
 }
 
@@ -36,6 +37,7 @@
     --category-line: var(--color-text-secondary);
     --category-date: var(--color-text-secondary);
 
+    margin-top: var(--spacing-2xl);
     background: var(--color-surface-muted);
     color: var(--color-text-primary);
 }
@@ -43,26 +45,37 @@
 .category-header {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem; /* 12px */
+    gap: var(--spacing-sm);
+    padding-right: var(--grid-margin);
 }
 
 .category-header__row {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--spacing-md);
 }
 
 .category-header__title {
-    font: var(--font-weight-medium) 1.3125rem / 1.4 var(--font-display); /* 21px, 33.6px dès 1024 */
+    font: var(--font-weight-medium) 1.5rem / 1.4 var(--font-display); /* 24px, 33.6px dès 1024 */
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
 // bouton : voir le composant .button (button.scss)
+// mobile : pastille de 24px avec la flèche seule (texte masqué, lu par les lecteurs d'écran)
 .category-header__button {
     flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    gap: 0; /* le texte masqué compte comme un élément flex : sans cela la flèche est décalée */
+    padding: 0;
+    font-size: 0;
+
+    img {
+        width: 0.625rem;
+        height: auto;
+    }
 }
 
 .category-header__line {
@@ -77,8 +90,8 @@
     align-items: center;
     gap: var(--spacing-sm);
     color: var(--category-date);
-    font: var(--text-breadcrumbs);
-    letter-spacing: var(--tracking-breadcrumbs);
+    font: var(--font-weight-regular) 0.84375rem / normal var(--font-main); /* 13.5px */
+    letter-spacing: 0.02em;
     font-feature-settings: "ss01";
     text-transform: uppercase;
 
@@ -91,21 +104,42 @@
     filter: invert(1); /* icône noire → claire sur fond sombre */
 }
 
+// mobile : articles texte puis vidéos, chacun dans un carrousel horizontal
 .category__grid {
-    display: grid;
-    gap: var(--spacing-xl);
-}
-
-.category__videos {
-    display: grid;
-    gap: var(--category-gap);
-}
-
-.category__texts {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-xl);
+}
+
+.category__texts,
+.category__videos {
+    display: flex;
+    gap: var(--spacing-md);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    > * {
+        scroll-snap-align: start;
+    }
+
+    // vignette coupée par le bord : transparente (classe posée par home.js)
+    > .is-cut {
+        opacity: 0.5;
+    }
+}
+
+.category__texts {
+    order: -1;
     list-style: none;
+}
+
+.category__videos {
+    gap: 0.75rem; /* 12px */
 }
 
 // flèches précédent / suivant (desktop uniquement : pas de maquette mobile)
@@ -229,12 +263,11 @@
 .economy__title {
     display: flex;
     align-items: center;
-    gap: var(--spacing-lg);
+    gap: 0.9375rem; /* 15px */
     width: 100%;
     color: var(--color-border-light);
-    font: var(--text-link-article);
+    font: var(--font-weight-regular) 0.84375rem / 1.4 var(--font-display); /* 13.5px */
     letter-spacing: 0.08em;
-    text-transform: uppercase;
 
     &::before,
     &::after {
@@ -254,119 +287,78 @@
 
 // voir le composant .button (button.scss)
 .economy__button {
-    margin-top: var(--spacing-lg);
+    width: 100%;
+    margin-top: -0.125rem; /* 30px sous la liste */
 }
 
-// ---------- mobile (Figma « mobile-home-page », 320px) ----------
-@media (max-width: 639px) {
-    // les carrousels débordent à droite : pas de marge droite sur la rubrique
+// ---------- tablette : grilles au lieu des carrousels ----------
+@media (min-width: 640px) {
     .category {
-        gap: var(--spacing-md);
-        padding: var(--spacing-lg) 0 var(--spacing-xl) var(--grid-margin);
+        gap: var(--spacing-xl);
+        padding: var(--spacing-2xl) var(--grid-margin);
     }
 
     .category--light {
-        margin-top: var(--spacing-2xl);
+        margin-top: 0;
     }
 
     .category-header {
-        gap: var(--spacing-sm);
-        padding-right: var(--grid-margin);
+        gap: 0.75rem; /* 12px */
+        padding-right: 0;
     }
 
     .category-header__row {
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
     }
 
-    .category-header__title {
-        font-size: 1.5rem; /* 24px */
-    }
-
-    // bouton « Voir tout les articles » : pastille de 24px avec la flèche seule (texte masqué)
     .category-header__button {
-        flex: none;
-        width: 1.5rem;
-        height: 1.5rem;
-        gap: 0; /* le texte masqué compte comme un élément flex : sans cela la flèche est décalée */
-        padding: 0;
-        font-size: 0;
+        width: auto;
+        height: auto;
+        gap: var(--spacing-md);
+        padding: var(--spacing-md) var(--spacing-xl);
+        font-size: 1rem;
 
         img {
-            width: 0.625rem;
-            height: auto;
+            width: 0.9375rem; /* 15px */
         }
     }
 
     .category-header__date {
-        font: var(--font-weight-regular) 0.84375rem / normal var(--font-main); /* 13.5px */
-        letter-spacing: 0.02em;
-    }
-
-    // articles texte puis vidéos, chacun dans un carrousel horizontal
-    .category__grid {
-        flex-direction: column;
-        gap: var(--spacing-xl);
+        font: var(--text-breadcrumbs);
+        letter-spacing: var(--tracking-breadcrumbs);
     }
 
     .category__texts,
     .category__videos {
-        display: flex;
-        flex-direction: row;
-        gap: var(--spacing-md);
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: none;
-
-        &::-webkit-scrollbar {
-            display: none;
-        }
-
-        > * {
-            scroll-snap-align: start;
-        }
-    }
-
-    .category__texts {
-        order: -1;
-    }
-
-    .category__videos {
-        gap: 0.75rem; /* 12px */
-    }
-
-    // vignette coupée par le bord : transparente (classe posée par home.js)
-    .category__texts > .is-cut,
-    .category__videos > .is-cut {
-        opacity: 0.5;
-    }
-
-    .economy {
-        gap: var(--spacing-xl);
-        padding-block: var(--spacing-2xl);
-    }
-
-    .economy__title {
-        gap: 0.9375rem; /* 15px */
-        font: var(--font-weight-regular) 0.84375rem / 1.4 var(--font-display); /* 13.5px */
-        letter-spacing: 0.08em;
-        text-transform: none;
-    }
-
-    .economy__button {
-        width: 100%;
-        margin-top: -0.125rem;
-    }
-}
-
-// ---------- tablette ----------
-@media (min-width: 640px) {
-    .economy__list {
-        grid-template-columns: repeat(2, 1fr);
+        overflow: visible;
+        scroll-snap-type: none;
     }
 
     .category__texts {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-xl);
+        order: 0;
+    }
+
+    .category__videos {
+        display: grid;
+        gap: var(--category-gap);
+    }
+
+    .economy__title {
+        gap: var(--spacing-lg);
+        font: var(--text-link-article);
+        text-transform: uppercase;
+    }
+
+    .economy__list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .economy__button {
+        width: auto;
+        margin-top: var(--spacing-lg);
     }
 }
 
@@ -393,8 +385,12 @@
         font-size: 2.1rem; /* 33.6px */
     }
 
+    .category-header__button {
+        font-size: 1.25rem; /* 20px, comme les autres boutons */
+    }
+
     .category__grid {
-        display: flex;
+        flex-direction: row;
         align-items: center;
         justify-content: space-between;
         gap: var(--spacing-lg);
@@ -403,6 +399,7 @@
     .category__texts {
         display: flex;
         flex: none;
+        flex-direction: column;
         width: 18.75rem; /* 300px */
     }
 

@@ -1,22 +1,17 @@
 <!DOCTYPE html>
 <html lang="fr">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Digital Trois Cent 60</title>
-    <meta property="og:title" content="Actualités Suisse" />
-    <meta property="og:description" content="Regardez nos courtes vidéos quotidiennes : les décisions clés des autorités, les changements de lois et l’actualité des cantons expliqués simplement"/>
-    <meta property="og:image" content="https://www.example.com/images/og-image.jpg"/>
-    <link rel="stylesheet" href="scss/main.scss" />
-    <link rel="stylesheet" href="https://use.typekit.net/xzy2loj.css">
+    <include src="./components/head.html" locals='{"title":"Trois cent 60 – L’actualité suisse en vidéos et en articles","description":"Trois cent 60, média numérique indépendant : courtes vidéos quotidiennes et articles sur l’actualité suisse, la société et l’économie, expliqués simplement.","image":"./assets/img/home/video-pub.webp"}'></include>
   </head>
   <body class="home">
     <include src="./components/header.html"></include>
     <include src="./components/menu.html"></include>
     <include src="./components/search.html" locals='{}'></include>
 
-    <!-- Figma « desktop-home-page » -->
+    <!-- Figma « mobile-home-page » et « desktop-home-page » -->
     <main>
+        <h1 class="visually-hidden">Trois cent 60 – l’actualité suisse en vidéos et en articles</h1>
+
         <section class="category category--dark" aria-labelledby="cat-suisse">
             <include src="./components/category-header.html" locals='{"id":"cat-suisse","title":"Actualités Suisse","date":"01.12.2026","datetime":"2026-12-01"}'></include>
 
@@ -27,7 +22,7 @@
                     <!-- vignette avec titre graphique -->
                     <article class="preview-video">
                         <div class="preview-video__media">
-                            <img class="preview-video__image" src="./assets/img/home/video-pub.webp" alt="">
+                            <img class="preview-video__image" src="./assets/img/home/video-pub.webp" alt="Un enfant mange en regardant son téléphone, un casque sur les oreilles">
                             <div class="video-overlay" aria-hidden="true">
                                 <span class="video-overlay__mois">Mois</span>
                                 <span class="video-overlay__pub">pub</span>
@@ -43,7 +38,7 @@
                             <a class="preview-video__link" href="article.html">Moins de pub pour de la malbouffe ciblant les enfants dès 2027</a>
                         </h3>
                     </article>
-                <include src="./components/preview-article.html" locals='{"type":"video","theme":"","image":"./assets/img/home/video-peres-noel.webp","alt":"","duration":"00:25","time":"Il y a 15 min","title":"Les Pères Noël de Lindt sont moins suisses qu’on le croit","link":"article.html"}'></include>
+                <include src="./components/preview-article.html" locals='{"type":"video","theme":"","image":"./assets/img/home/video-peres-noel.webp","alt":"Des Pères Noël en chocolat Lindt alignés en rayon","duration":"00:25","time":"Il y a 15 min","title":"Les Pères Noël de Lindt sont moins suisses qu’on le croit","link":"article.html"}'></include>
                 </div>
 
                 <ul class="category__texts">
@@ -64,7 +59,7 @@
                 <div class="category__videos">
                     <article class="preview-video preview-video--light">
                         <div class="preview-video__media">
-                            <img class="preview-video__image" src="./assets/img/home/video-societe-1.webp" alt="">
+                            <img class="preview-video__image" src="./assets/img/home/video-societe-1.webp" alt="Des bénévoles réunis en plein air écoutent un responsable">
                             <div class="video-overlay video-overlay--benevolat" aria-hidden="true">
                                 <span class="video-overlay__label">Bénévolat</span>
                                 <span class="video-overlay__engagement">engagement</span>
@@ -80,7 +75,7 @@
                             <a class="preview-video__link" href="article.html">Le bénévolat, un engagement qui fait du bien</a>
                         </h3>
                     </article>
-                <include src="./components/preview-article.html" locals='{"type":"video","theme":"light","image":"./assets/img/home/video-societe-2.webp","alt":"","duration":"01:10","time":"Il y a 10 min","title":"Les Pères Noël de Lindt sont moins suisses qu’on le croit","link":"article.html"}'></include>
+                <include src="./components/preview-article.html" locals='{"type":"video","theme":"light","image":"./assets/img/home/video-societe-2.webp","alt":"Un marché de Noël illuminé, le soir","duration":"01:10","time":"Il y a 10 min","title":"Les Pères Noël de Lindt sont moins suisses qu’on le croit","link":"article.html"}'></include>
                 </div>
 
                 <ul class="category__texts">
@@ -96,10 +91,10 @@
             <h2 class="economy__title" id="cat-economie"><span>Économie</span></h2>
 
             <ul class="economy__list">
-                <li><include src="./components/preview-article.html" locals='{"author":"Amélie Dubois","title":"L’impact de l’inflation sur le pouvoir d’achat","image":"./assets/img/home/eco-1.webp","alt":"","tags":"#logement #générations #solidarité #étudiants","link":"article.html"}'></include></li>
-                <li><include src="./components/preview-article.html" locals='{"author":"Elena Rossi","title":"Télétravail : trouver l’équilibre entre maison et bureau","image":"./assets/img/home/eco-2.webp","alt":"","tags":"#travail #télétravail #famille","link":"article.html"}'></include></li>
-                <li><include src="./components/preview-article.html" locals='{"author":"Lucas Vonlanthen","title":"Seconde main : la mode qui change nos habitudes","image":"./assets/img/home/eco-3.webp","alt":"","tags":"#consommation #mode #durabilité","link":"article.html"}'></include></li>
-                <li><include src="./components/preview-article.html" locals='{"author":"Pierre-Alain Jordan","title":"Ados et réseaux sociaux : en parler plutôt qu’interdire","image":"./assets/img/home/eco-4.webp","alt":"","tags":"#réseaux-sociaux #éducation #parentalité","link":"article.html"}'></include></li>
+                <li><include src="./components/preview-article.html" locals='{"author":"Amélie Dubois","title":"L’impact de l’inflation sur le pouvoir d’achat","image":"./assets/img/home/eco-1.webp","alt":"Une femme fait ses courses au supermarché, un panier à la main","tags":"#logement #générations #solidarité #étudiants","link":"article.html"}'></include></li>
+                <li><include src="./components/preview-article.html" locals='{"author":"Elena Rossi","title":"Télétravail : trouver l’équilibre entre maison et bureau","image":"./assets/img/home/eco-2.webp","alt":"Une femme travaille sur son ordinateur portable dans sa cuisine","tags":"#travail #télétravail #famille","link":"article.html"}'></include></li>
+                <li><include src="./components/preview-article.html" locals='{"author":"Lucas Vonlanthen","title":"Seconde main : la mode qui change nos habitudes","image":"./assets/img/home/eco-3.webp","alt":"Un homme assis sur les marches d’une boutique de vêtements de seconde main","tags":"#consommation #mode #durabilité","link":"article.html"}'></include></li>
+                <li><include src="./components/preview-article.html" locals='{"author":"Pierre-Alain Jordan","title":"Ados et réseaux sociaux : en parler plutôt qu’interdire","image":"./assets/img/home/eco-4.webp","alt":"Des adolescents regardent leur téléphone","tags":"#réseaux-sociaux #éducation #parentalité","link":"article.html"}'></include></li>
             </ul>
 
             <a class="button button--outline button--xl economy__button" href="#">

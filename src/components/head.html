@@ -1,0 +1,24 @@
+<!-- <head> commun : locals='{"title":"…","description":"…","image":"./assets/img/…"}' -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{title}}</title>
+<meta name="description" content="{{description}}" />
+
+<!-- partage (Open Graph) -->
+<meta property="og:type" content="{{this.type || 'website'}}" />
+<meta property="og:site_name" content="Trois cent 60" />
+<meta property="og:locale" content="fr_CH" />
+<meta property="og:title" content="{{title}}" />
+<meta property="og:description" content="{{description}}" />
+<meta property="og:image" content="{{image}}" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- favicons (Figma « favicon ») -->
+<link rel="icon" type="image/svg+xml" sizes="32x32" href="./assets/img/favicon/favicon-32.svg" />
+<link rel="icon" type="image/svg+xml" sizes="16x16" href="./assets/img/favicon/favicon-16.svg" />
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/img/favicon/apple-touch-icon.png" />
+<link rel="manifest" href="./site.webmanifest" />
+<meta name="theme-color" content="#000000" />
+
+<link rel="stylesheet" href="./scss/main.scss" />
+<link rel="stylesheet" href="https://use.typekit.net/xzy2loj.css" />
